@@ -19,21 +19,21 @@ prs.slide_width = Inches(13.333)
 prs.slide_height = Inches(7.5)
 BLANK = prs.slide_layouts[6]
 
-# Renk Paleti (Mova Lüks Bordo & Sıcak Mat Karbon)
-C_BG_DARK = RGBColor(0x0D, 0x0B, 0x0C)
-C_CARD_DARK = RGBColor(0x17, 0x13, 0x15)
-C_BG_LIGHT = RGBColor(0xFA, 0xF8, 0xF7)
+# Renk Paleti (Mova Lüks Derin Mor & Mat Karbon)
+C_BG_DARK = RGBColor(0x0B, 0x0A, 0x0F)
+C_CARD_DARK = RGBColor(0x14, 0x12, 0x1B)
+C_BG_LIGHT = RGBColor(0xF8, 0xF7, 0xFC)
 C_WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-C_PURPLE_DEEP = RGBColor(0x4C, 0x05, 0x19)     # Deep Burgundy Wine
-C_PURPLE = RGBColor(0x9F, 0x12, 0x39)          # Rich Burgundy
-C_VIOLET_BRIGHT = RGBColor(0xE1, 0x1D, 0x48)   # Vivid Crimson-Burgundy
-C_LAVENDER = RGBColor(0xFE, 0xCD, 0xD3)        # Soft Rose-Blush
-C_PINK = RGBColor(0xFD, 0xA4, 0xAF)
+C_PURPLE_DEEP = RGBColor(0x3B, 0x07, 0x64)     # Deep Royal Plum
+C_PURPLE = RGBColor(0x6D, 0x28, 0xD9)          # Rich Matte Purple
+C_VIOLET_BRIGHT = RGBColor(0x8B, 0x5C, 0xF6)   # Clean Violet
+C_LAVENDER = RGBColor(0xDD, 0xD6, 0xFE)        # Soft Lavender
+C_PINK = RGBColor(0xC4, 0xB5, 0xFD)
 C_EMERALD = RGBColor(0x34, 0xD3, 0x99)
 C_CYAN = RGBColor(0x38, 0xBD, 0xF8)
-C_SLATE = RGBColor(0x1E, 0x1B, 0x1D)
-C_MUTED = RGBColor(0x6B, 0x5E, 0x64)
-C_MUTED_LIGHT = RGBColor(0xA6, 0x98, 0x9F)
+C_SLATE = RGBColor(0x1E, 0x1B, 0x26)
+C_MUTED = RGBColor(0x69, 0x60, 0x7A)
+C_MUTED_LIGHT = RGBColor(0x9F, 0x96, 0xB3)
 
 
 def set_bg(slide, color):
@@ -342,48 +342,48 @@ add_notes(s9, "İlişkisel veritabanımızda 12 normalize SQLite tablosu tasarla
 # SLIDE 10: ARAYÜZ TASARIMI 1/3 — KOKPİT & PROFİL (DARK VIOLET SHOWCASE)
 # ==============================================================================
 s10 = prs.slides.add_slide(BLANK)
-add_header(s10, "Front-End Tasarımı (1/3): Bordo Kokpit (Koyu/Açık) & Önce/Sonra Profil", "Mova Lüks Bordo & Mat Karbon tasarım dili — Otomatik Koyu + tek tıkla Açık tema ve gelişim galerisi", 10, dark=True)
+add_header(s10, "Front-End Tasarımı (1/3): Mor Kokpit (Koyu/Açık) & Önce/Sonra Profil", "Mova Derin Olgun Mor & Mat Karbon tasarım dili — Otomatik Koyu + tek tıkla Açık tema ve gelişim galerisi", 10, dark=True)
 add_pic_fit(s10, "design/mockups/ui_02_dashboard_cockpit.png", 0.45, 1.15, 7.60, 5.65)
 add_pic_fit(s10, "design/mockups/ui_01_onboarding_profile.png", 8.20, 1.15, 4.65, 3.05)
 add_rect(s10, 8.20, 4.35, 4.65, 2.45, C_CARD_DARK, border_color=C_VIOLET_BRIGHT, border_pt=1.3)
 add_text(s10, 8.40, 4.48, 4.25, 0.34, "Mova Ticari Ürün Tasarımı", size=13, bold=True, color=C_PINK)
 add_bullets(s10, 8.40, 4.86, 4.25, 1.85, [
-    ("Bordo & Koyu/Açık Tema:", "Varsayılan Koyu (Bordo/Karbon) açılır; sol menüden tek tıkla Açık temaya geçilir."),
+    ("Olgun Mor & Koyu/Açık:", "Varsayılan Koyu (Mor/Mat Karbon) açılır; sol menüden tek tıkla Açık temaya geçilir."),
     ("Önce/Sonra Gelişim:", "Profilde avatar ve cihaz içi şifreli fiziksel gelişim fotoğrafı karşılaştırması."),
     ("Zengin Görsel Dil:", "Gerçek yemek fotoğrafları, çift kareli egzersiz rehberi ve vektör ikonlar.")
 ], size=10.8, color=C_WHITE, bullet_color=C_VIOLET_BRIGHT, spacing=5)
-add_notes(s10, "Mova arayüzünü lüks bordo ve sıcak mat karbon tonlarıyla tasarladık. Uygulama varsayılan olarak koyu modda açılır ve sol menüden tek tıkla açık moda geçilebilir. Sağ üstte profil fotoğrafı, alerjen kalkanı ve cihazda şifreli saklanan Önce/Sonra fiziksel gelişim galerisi yer alıyor.")
+add_notes(s10, "Mova arayüzünü olgun derin mor ve mat karbon tonlarıyla, neon parlamalardan uzak gerçek bir ticari ürün estetiğiyle tasarladık. Uygulama varsayılan koyu modda açılır ve sol menüden tek tıkla açık moda geçilebilir. Sağ üstte profil fotoğrafı, alerjen kalkanı ve cihazda şifreli saklanan Önce/Sonra gelişim galerisi yer alıyor.")
 
 # ==============================================================================
 # SLIDE 11: ARAYÜZ TASARIMI 2/3 — GYMFIT STUDIO & AKILLI İKAME
 # ==============================================================================
 s11 = prs.slides.add_slide(BLANK)
-add_header(s11, "Front-End Tasarımı (2/3): GymFit Studio, 1RM & Akıllı İkame", "Brzycki 1RM kuvvet gelişim eğrisi, haftalık hacim ve tek tıkla 'Alet Dolu → Akıllı Egzersiz İkamesi'", 11, dark=True)
+add_header(s11, "Front-End Tasarımı (2/3): Fotoğraflı Antrenman, 1RM & Program Süreci", "Çift kareli gerçek form rehberi, 1RM eğrisi, 12 haftalık program ilerleme çubuğu ve 'Alet Dolu' ikame", 11, dark=True)
 add_pic_fit(s11, "design/mockups/ui_03_gymfit_1rm_substitute.png", 0.55, 1.12, 8.85, 5.82)
-add_rect(s11, 9.55, 1.25, 3.30, 5.55, C_CARD_DARK, border_color=C_PINK, border_pt=1.5)
-add_text(s11, 9.75, 1.42, 2.90, 0.38, "Spor Modülü Yenilikleri", size=14, bold=True, color=C_PINK)
+add_rect(s11, 9.55, 1.25, 3.30, 5.55, C_CARD_DARK, border_color=C_VIOLET_BRIGHT, border_pt=1.5)
+add_text(s11, 9.75, 1.42, 2.90, 0.38, "Antrenman Ekranı Özellikleri", size=14, bold=True, color=C_PINK)
 add_bullets(s11, 9.75, 1.90, 2.90, 4.70, [
-    ("Brzycki 1RM:", "Her set kaydında 1RM otomatik hesaplanır, 6 haftalık gelişim eğrisi çizilir."),
-    ("Progresif Yükleme:", "RPE ≤ 8 hedef tekrar başarısında +2.5 kg artış önerilir."),
-    ("Akıllı İkame:", "Barbell Bench Press doluysa aynı göğüs lifini çalıştıran Dambıl/Makine/Ev alternatifi %96 uyumla tek tıkta değişir."),
-    ("Anlık Senkron:", "Antrenman bittiğinde +465 kcal ve +16g protein kokpite aktarılır.")
-], size=11.2, color=C_WHITE, bullet_color=C_VIOLET_BRIGHT, spacing=10)
+    ("Fotoğraflı Form Rehberi:", "Her hareketin başlangıç/kasılma çift kareli gerçek fotoğrafı ve 3 adımlı Türkçe talimatı."),
+    ("Brzycki 1RM & Hacim:", "6 haftalık kuvvet gelişim eğrisi ve +2,5 kg progresif yükleme önerisi."),
+    ("Program İlerleme Çubuğu:", "Başlangıç/bitiş tarihi, tamamlanan hafta (6/12) ve kalan gün takibi."),
+    ("Akıllı İkame Motoru:", "Alet doluysa aynı kas grubundan %96 uyumlu alternatif tek tıkla değişir.")
+], size=11.0, color=C_WHITE, bullet_color=C_VIOLET_BRIGHT, spacing=9)
 add_notes(s11, "GymFit Studio ekranında sporcunun set, tekrar ve ağırlık kayıtları Brzycki formülüyle 1RM grafiğine dönüşür. Salonda alet doluysa sağdaki Akıllı İkame Motoru aynı ana kas grubunu çalıştıran en yakın biyomekanik eşdeğerleri puanlayarak sunar.")
 
 # ==============================================================================
 # SLIDE 12: ARAYÜZ TASARIMI 3/3 — RAG MUTFAK, ILP SEPET & SUPPLEMENT
 # ==============================================================================
 s12 = prs.slides.add_slide(BLANK)
-add_header(s12, "Front-End Tasarımı (3/3): RAG Mutfak, ILP Sepet & Supplement", "ChromaDB semantik tarif eşleştirme, OR-Tools bütçe optimizasyonu (%23.1 tasarruf) ve kreatin su senkronu", 12, dark=True)
+add_header(s12, "Front-End Tasarımı (3/3): Fotoğraflı Tarifler, ILP Sepet & Tikli Takviyeler", "Gerçek yemek fotoğraflı RAG tarifleri, bütçe dostu sepet (%23,1 tasarruf) ve tikli/kullanılmayan takviyeler", 12, dark=True)
 add_pic_fit(s12, "design/mockups/ui_04_pantry_rag_recipes.png", 0.45, 1.15, 6.15, 3.85)
 add_pic_fit(s12, "design/mockups/ui_05_ilp_shopping_cart.png", 6.75, 1.15, 6.15, 3.85)
 add_pic_fit(s12, "design/mockups/ui_06_supplements_analytics.png", 0.45, 5.10, 3.80, 1.92)
 add_rect(s12, 4.42, 5.10, 8.48, 1.92, C_CARD_DARK, border_color=C_EMERALD, border_pt=1.4)
-add_text(s12, 4.65, 5.22, 8.0, 0.34, "Sıfır İsraf + Bütçe Tasarrufu + Akıllı Takviye Döngüsü", size=13.5, bold=True, color=C_EMERALD)
+add_text(s12, 4.65, 5.22, 8.0, 0.34, "Sıfır İsraf + Bütçe Tasarrufu + Tikli Takviye Yönetimi", size=13.5, bold=True, color=C_EMERALD)
 add_bullets(s12, 4.65, 5.60, 8.0, 1.35, [
-    ("RAG Mutfak:", "Alerjen kalkanından geçen 3.320 Türk tarifinde evde olanlar yeşil, eksikler kırmızı ayrışır."),
-    ("ILP Sepet:", "Kiler düşümü + OR-Tools CBC çözücüsüyle 640 ₺ yerine 492 ₺ (%23.1 tasarruf, %100 protein)."),
-    ("Supplement:", "Kreatin 5g kaydında su hedefi 3.000 ml → 3.500 ml otomatik artar.")
+    ("Fotoğraflı RAG Mutfak:", "Alerjen kalkanından geçen tariflerde yemek görseli, evde olanlar (yeşil) ve eksikler net ayrışır."),
+    ("ILP Akıllı Sepet:", "Kiler düşümü + OR-Tools çözücüsüyle 640 ₺ yerine 492 ₺ (%23,1 tasarruf, %100 protein)."),
+    ("Tikli + Pasif Takviyeler:", "Bugün alınanlar tiklenir (kreatinde +500 ml su); kullanılmayanlar aynı ekranda ayrı listelenir.")
 ], size=11, color=C_WHITE, bullet_color=C_CYAN, spacing=4)
 add_notes(s12, "Akıllı Mutfak ekranında evdeki malzemelere göre ChromaDB RAG sonuçları %0 alerjen güvencesiyle listelenir; tek tıkla eksikler ILP sepetine aktarılır. OR-Tools bütçe tavanı altında en ekonomik proteinli sepeti çözer. Sol altta ise Supplement ve 7 günlük analitik ekranımız yer alıyor.")
 

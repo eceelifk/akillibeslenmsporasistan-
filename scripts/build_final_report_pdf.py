@@ -340,7 +340,7 @@ html_content = f"""<!DOCTYPE html>
 
   <div class="callout" style="margin-top:8px; padding:8px 12px; font-size:8.6pt;">
     <div class="callout-title">Şekiller ve Teknik Çıktılar Özeti</div>
-    Bu rapor toplam <b>20 adet yüksek çözünürlüklü şekil</b> (14 teknik/UML/ER/Gantt/DevOps diyagramı + 6 ana ekrana ait 7 bordo–karbon ticari React UI mockup görünümü) ve <b>15 yapılandırılmış mühendislik tablosu</b> içermektedir. Tüm veri istatistikleri proje deposundaki gerçek veri setleri üzerinde çalıştırılan <code>scripts/preprocess_datasets.py</code> betiğinin doğrulanmış çıktılarıdır.
+    Bu rapor toplam <b>20 adet yüksek çözünürlüklü şekil</b> (14 teknik/UML/ER/Gantt/DevOps diyagramı + 6 ana ekrana ait 7 olgun mor–mat karbon ticari React UI mockup görünümü) ve <b>15 yapılandırılmış mühendislik tablosu</b> içermektedir. Tüm veri istatistikleri proje deposundaki gerçek veri setleri üzerinde çalıştırılan <code>scripts/preprocess_datasets.py</code> betiğinin doğrulanmış çıktılarıdır.
   </div>
 </section>
 
@@ -630,8 +630,8 @@ html_content = f"""<!DOCTYPE html>
   {fig("design/diagrams/diag_02_springboot_layers.png", "<b>Şekil 2:</b> Java Spring Boot 3.x Katmanlı Mimari ve Maven Paket Hiyerarşisi.", max_h="96mm")}
 
   <div class="page-break"></div>
-  <h2>6.3. Front-End Tasarımı (React 18 SPA, Ekran Geçiş Akışı, Bordo Koyu/Açık Tema ve UI Mockup'ları)</h2>
-  <p>Kullanıcı arayüzü, lüks atletik spor uygulamalarının (Equinox, Whoop, Alo) yüksek kontrastlı ve dokunsal (tactile) estetiğini temel alan <b>Derin Bordo &amp; Sıcak Mat Karbon (Deep Burgundy <code>#9F1239 / #E11D48</code> + Charcoal <code>#0D0B0C</code>)</b> tasarım sistemiyle <b>React 18 + TypeScript + Tailwind CSS</b> için tasarlanmıştır. Uygulama ilk açılışta (kullanıcı farklı bir tercih yapmadıkça) otomatik olarak <b>Koyu (Dark) Tema</b> ile başlar; sol menüdeki <b>Koyu / Açık Tema Anahtarı</b> ile tek tıkla <b>Açık (Light) Tema</b>ya (<code>#F7F5F4</code> + <code>#FFFFFF</code> + Bordo <code>#9F1239</code>) geçilebilir ve tercih <code>localStorage</code> ile korunur. Tasarımda düz kutular yerine derinlikli kartlar, <b>profil fotoğrafı ile cihaz içi şifreli Önce/Sonra gelişim galerisi</b>, <b>gerçek çift kareli fotoğraflı hareket form rehberi ve program süresi ilerleme çubuğu</b>, <b>yemek fotoğraflı tarif kartları</b> ve <b>tikli günlük takviyeler + bugün kullanılmayan takviyeler</b> görünümü bir arada sunulmuştur.</p>
+  <h2>6.3. Front-End Tasarımı (React 18 SPA, Ekran Geçiş Akışı, Mor Koyu/Açık Tema ve UI Mockup'ları)</h2>
+  <p>Kullanıcı arayüzü, lüks atletik spor uygulamalarının (Equinox, Whoop, Alo) yüksek kontrastlı ve dokunsal (tactile) estetiğini temel alan <b>Derin Olgun Mor &amp; Mat Karbon (Deep Plum/Violet <code>#6D28D9 / #8B5CF6</code> + Matte Obsidian <code>#0B0A0F</code>)</b> tasarım sistemiyle <b>React 18 + TypeScript + Tailwind CSS</b> için tasarlanmıştır. Uygulama ilk açılışta (kullanıcı farklı bir tercih yapmadıkça) otomatik olarak <b>Koyu (Dark) Tema</b> ile başlar; sol menüdeki <b>Koyu / Açık Tema Anahtarı</b> ile tek tıkla <b>Açık (Light) Tema</b>ya (<code>#F6F5FA</code> + <code>#FFFFFF</code> + Derin Mor <code>#6D28D9</code>) geçilebilir ve tercih <code>localStorage</code> ile korunur. Tasarımda düz kutular yerine derinlikli kartlar, <b>profil fotoğrafı ile cihaz içi şifreli Önce/Sonra gelişim galerisi</b>, <b>gerçek çift kareli fotoğraflı hareket form rehberi ve program süresi ilerleme çubuğu</b>, <b>yemek fotoğraflı tarif kartları</b> ve <b>tikli günlük takviyeler + bugün kullanılmayan takviyeler</b> görünümü bir arada sunulmuştur.</p>
 
   {fig("design/diagrams/diag_14_ui_navigation_flow.png", "<b>Şekil 14:</b> Front-End Ekran Geçiş Akış Diyagramı (React Router v6 SPA Navigasyon Mimarisi).", max_h="96mm")}
 
@@ -640,9 +640,9 @@ html_content = f"""<!DOCTYPE html>
   {fig("design/mockups/ui_01_onboarding_profile.png", "<b>Şekil 15 (Ekran 1):</b> Profil &amp; Fiziksel Gelişim — Profil fotoğrafı, Mifflin-St Jeor hedefleri, Alerjen Kalkanı ve cihazda şifreli Önce/Sonra (Before/After) gelişim fotoğrafı galerisi.", ui=True, max_h="105mm")}
 
   <div class="page-break"></div>
-  {fig("design/mockups/ui_02_dashboard_cockpit.png", "<b>Şekil 16a (Ekran 2 — Varsayılan Bordo Koyu Tema):</b> Günlük Kokpit — Kalori/protein halkası, kreatin +500 ml su, hızlı doğal dil öğün girişi, yemek fotoğraflı akşam önerisi ve Koyu/Açık tema anahtarı.", ui=True, max_h="104mm")}
+  {fig("design/mockups/ui_02_dashboard_cockpit.png", "<b>Şekil 16a (Ekran 2 — Varsayılan Mor Koyu Tema):</b> Günlük Kokpit — Kalori/protein halkası, kreatin +500 ml su, hızlı doğal dil öğün girişi, yemek fotoğraflı akşam önerisi ve Koyu/Açık tema anahtarı.", ui=True, max_h="104mm")}
 
-  {fig("design/mockups/ui_02_dashboard_light.png", "<b>Şekil 16b (Ekran 2 — Açık / Light Tema Modu):</b> Kullanıcının tek tıkla Açık temaya geçmesi durumunda Mova kokpitinin sıcak kırık beyaz + bordo gündüz görünümü.", ui=True, max_h="104mm")}
+  {fig("design/mockups/ui_02_dashboard_light.png", "<b>Şekil 16b (Ekran 2 — Açık / Light Tema Modu):</b> Kullanıcının tek tıkla Açık temaya geçmesi durumunda Mova kokpitinin açık lavanta-beyaz + derin mor gündüz görünümü.", ui=True, max_h="104mm")}
 
   <div class="page-break"></div>
   {fig("design/mockups/ui_03_gymfit_1rm_substitute.png", "<b>Şekil 17 (Ekran 3):</b> Antrenman Ekranı — Gerçek çift kareli fotoğraflı hareket form rehberi ve yapılış adımları, Brzycki 1RM eğrisi, 12 haftalık program süresi ilerleme çubuğu ve 'Alet Dolu' ikame motoru.", ui=True, max_h="106mm")}

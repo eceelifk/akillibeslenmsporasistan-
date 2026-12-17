@@ -72,7 +72,7 @@ d01 = """
 <div class="diag-wrap">
   <div class="diag-header">
     <div>
-      <div class="diag-title">Şekil 1 — NEXUS FIT AI Genel Sistem Mimarisi</div>
+      <div class="diag-title">Şekil 1 — MOVA Genel Sistem Mimarisi</div>
       <div class="diag-sub">İstemci–Sunucu (Client–Server) ve Katmanlı Java Spring Boot 3.x + React 18 + SQLite + ChromaDB Mimarisi</div>
     </div>
     <div class="diag-tag">Sistem Tasarımı • Mimari Görünüm</div>
@@ -240,7 +240,7 @@ d02 = """
   <div class="diag-header">
     <div>
       <div class="diag-title">Şekil 2 — Java Spring Boot 3.x Katmanlı Mimari ve Paket Yapısı</div>
-      <div class="diag-sub">com.nexusfit.api altında sorumlulukların ayrılması (Separation of Concerns) ve bağımlılık akışı</div>
+      <div class="diag-sub">com.mova.api altında sorumlulukların ayrılması (Separation of Concerns) ve bağımlılık akışı</div>
     </div>
     <div class="diag-tag">Back-End • Katman &amp; Paket Tasarımı</div>
   </div>
@@ -299,11 +299,11 @@ d02 = """
       <div style="font-size:13px; font-weight:800; color:#C4B5FD; margin-bottom:12px; border-bottom:1px solid rgba(168,85,247,0.3); padding-bottom:8px;">
         📁 Maven Proje &amp; Paket Hiyerarşisi
       </div>
-      <pre class="mono" style="font-size:11.5px; line-height:1.68; color:#E2E8F0; white-space:pre;">nexusfit-backend/
+      <pre class="mono" style="font-size:11.5px; line-height:1.68; color:#E2E8F0; white-space:pre;">mova-backend/
 ├── pom.xml <span style="color:#94A3B8;">(Spring Boot 3.3, AI, OR-Tools, SQLite)</span>
 ├── Dockerfile
 └── src/main/java/com/nexusfit/api/
-    ├── <span style="color:#C4B5FD;">NexusFitApplication.java</span>
+    ├── <span style="color:#C4B5FD;">MovaApplication.java</span>
     ├── <span style="color:#A78BFA;">config/</span>
     │   ├── SecurityConfig.java <span style="color:#94A3B8;">(JWT + CORS)</span>
     │   ├── ChromaVectorConfig.java
@@ -362,7 +362,7 @@ d03 = """
     <rect x="200" y="14" width="800" height="618" rx="16" fill="#FAF5FF" stroke="#6D28D9" stroke-width="2.2"/>
     <rect x="200" y="14" width="800" height="34" rx="16" fill="#4C1D95"/>
     <rect x="200" y="34" width="800" height="14" fill="#4C1D95"/>
-    <text x="600" y="36" text-anchor="middle" fill="#FFF" font-size="13.5" font-weight="800">NEXUS FIT AI — Bütünleşik Beslenme, Egzersiz ve Alışveriş Sistemi</text>
+    <text x="600" y="36" text-anchor="middle" fill="#FFF" font-size="13.5" font-weight="800">MOVA — Bütünleşik Beslenme, Egzersiz ve Alışveriş Sistemi</text>
 
     <!-- Actor Left: Kullanıcı (Sporcu) -->
     <g stroke="#3B0764" stroke-width="2.6" fill="none">

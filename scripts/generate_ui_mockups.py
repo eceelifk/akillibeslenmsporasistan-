@@ -35,6 +35,8 @@ ICONS = {
     "clock": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
     "x": '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
     "sliders": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
+    "moon": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    "sun": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
 }
 
 BASE_CSS = """
@@ -80,8 +82,21 @@ body {
 .nav-item.active svg { stroke: #C6F135; }
 
 .sidebar-footer {
-  margin-top: auto; border-top: 1px solid #24242B; padding-top: 16px;
+  border-top: 1px solid #24242B; padding-top: 14px;
   display: flex; align-items: center; gap: 10px; padding-left: 6px;
+}
+.theme-toggle {
+  margin-top: auto; margin-bottom: 14px;
+  background: #18181D; border: 1px solid #26262E;
+  border-radius: 10px; padding: 3px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+}
+.theme-opt {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 6px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 600; color: #71717A;
+}
+.theme-opt.on {
+  background: #25252D; color: #FAFAFA;
 }
 .avatar {
   width: 36px; height: 36px; border-radius: 50%;
@@ -191,9 +206,9 @@ def sidebar(active):
     return f"""
     <aside class="sidebar">
       <div class="brand">
-        <div class="logo-mark">N</div>
+        <div class="logo-mark">M</div>
         <div>
-          <div class="brand-txt">Nexus Fit</div>
+          <div class="brand-txt">Mova</div>
           <div class="brand-sub">Beslenme &amp; Antrenman</div>
         </div>
       </div>
@@ -201,6 +216,10 @@ def sidebar(active):
       {top_html}
       <div class="nav-sec" style="margin-top:12px;">Hesap</div>
       <div class="{p_cls}">{ICONS['user']} Profil &amp; Kısıtlar</div>
+      <div class="theme-toggle">
+        <div class="theme-opt on">{ICONS['moon']} Koyu</div>
+        <div class="theme-opt">{ICONS['sun']} Açık</div>
+      </div>
       <div class="sidebar-footer">
         <div class="avatar">EK</div>
         <div>
@@ -1031,9 +1050,72 @@ s6 = page("supp", f"""
   </div>
 """)
 
+# ==============================================================================
+# BONUS SCREEN: LIGHT MODE PREVIEW (AÇIK TEMA — TEK TIKLA GEÇİŞ)
+# ==============================================================================
+LIGHT_OVERRIDE_CSS = """
+body { background: #F5F5F7; color: #111114; }
+.sidebar { background: #FFFFFF; border-right-color: #E4E4E7; }
+.logo-mark { background: #111114; color: #C6F135; }
+.brand-txt { color: #111114; }
+.brand-sub, .nav-sec { color: #71717A; }
+.nav-item { color: #52525B; }
+.nav-item.active { background: #ECFCCB; color: #365314; }
+.nav-item.active svg { stroke: #3F6212; }
+.theme-toggle { background: #F4F4F5; border-color: #E4E4E7; }
+.theme-opt { color: #71717A; }
+.theme-opt.on { background: #FFFFFF; color: #111114; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+.sidebar-footer { border-top-color: #E4E4E7; }
+.avatar { background: #F4F4F5; border-color: #E4E4E7; color: #111114; }
+.title, .card-title { color: #111114; }
+.subtitle, .card-label { color: #52525B; }
+.card { background: #FFFFFF; border-color: #E4E4E7; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+.card-sub { background: #F8F8FA; border-color: #E4E4E7; }
+.seg-control { background: #FFFFFF; border-color: #E4E4E7; }
+.seg { color: #52525B; }
+.seg.on { background: #111114; color: #FFFFFF; }
+.icon-btn { background: #FFFFFF; border-color: #E4E4E7; color: #52525B; }
+.btn-primary { background: #111114; color: #C6F135; }
+.input-box { background: #F8F8FA; border-color: #D4D4D8; }
+.bar-track { background: #E4E4E7; }
+.p-volt { background: #ECFCCB; color: #365314; }
+.p-green { background: #DCFCE7; color: #166534; }
+.p-rose { background: #FFE4E6; color: #BE123C; }
+.p-blue { background: #E0F2FE; color: #0369A1; }
+"""
+
+s2_light = s2.replace(
+    "</style>",
+    f"{LIGHT_OVERRIDE_CSS}</style>"
+).replace(
+    f'<div class="theme-opt on">{ICONS["moon"]} Koyu</div>\n        <div class="theme-opt">{ICONS["sun"]} Açık</div>',
+    f'<div class="theme-opt">{ICONS["moon"]} Koyu</div>\n        <div class="theme-opt on">{ICONS["sun"]} Açık</div>'
+).replace(
+    'stroke="#27272F"', 'stroke="#E4E4E7"'
+).replace(
+    'stroke="#C6F135"', 'stroke="#4D7C0F"'
+).replace(
+    'fill="#FAFAFA"', 'fill="#111114"'
+).replace(
+    'background:#C6F135;', 'background:#4D7C0F;'
+).replace(
+    'background:#261519; color:#FDA4AF;', 'background:#FFE4E6; color:#BE123C;'
+).replace(
+    'background:#10212B; color:#38BDF8;', 'background:#E0F2FE; color:#0369A1;'
+).replace(
+    'color:#C6F135;', 'color:#3F6212;'
+).replace(
+    'color:#FAFAFA;', 'color:#111114;'
+).replace(
+    'border-top:1px solid #26262E;', 'border-top:1px solid #E4E4E7;'
+).replace(
+    'border-bottom:1px solid #24242B;', 'border-bottom:1px solid #E4E4E7;'
+)
+
 SCREENS = [
     ("ui_01_onboarding_profile", s1),
     ("ui_02_dashboard_cockpit", s2),
+    ("ui_02_dashboard_light", s2_light),
     ("ui_03_gymfit_1rm_substitute", s3),
     ("ui_04_pantry_rag_recipes", s4),
     ("ui_05_ilp_shopping_cart", s5),

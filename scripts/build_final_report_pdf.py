@@ -30,7 +30,7 @@ REPORT_CSS = """
     font-size: 8pt; color: #64748B;
   }
   @top-right {
-    content: "NEXUS FIT AI";
+    content: "MOVA";
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 8pt; font-weight: 700; color: #6D28D9;
   }
@@ -250,14 +250,14 @@ html_content = f"""<!DOCTYPE html>
 <!-- ======================================================================= -->
 <section class="cover-page">
   <div class="cover-top">
-    <div class="uni-emblem">N</div>
+    <div class="uni-emblem">M</div>
     <div class="uni-name">T.C. İSTANBUL RUMELİ ÜNİVERSİTESİ</div>
     <div class="fac-name">MÜHENDİSLİK VE DOĞA BİLİMLERİ FAKÜLTESİ • BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ</div>
     <div class="report-type-pill">BLG403 UYGULAMA PROJESİ — GÜZ DÖNEMİ FİNAL ANALİZ VE TASARIM RAPORU</div>
   </div>
 
   <div class="cover-center">
-    <div class="project-brand">NEXUS FIT AI</div>
+    <div class="project-brand">MOVA</div>
     <h1 class="project-title" style="border:none; text-align:center;">Yapay Zekâ Tabanlı Kişiselleştirilmiş Beslenme,<br>Egzersiz ve Akıllı Alışveriş Asistanı</h1>
     <div class="project-subtitle">Personalized AI-Driven Nutrition, Progressive Overload Workout &amp; Budget-Constrained Smart Shopping Decision Support System</div>
     <div class="stack-pills">
@@ -359,7 +359,7 @@ html_content = f"""<!DOCTYPE html>
   </ol>
 
   <h2>3.2. Projenin Amacı ve Vize–Final Mimari Uyum Revizyonu</h2>
-  <p>Bu projenin temel amacı; Yazılım Geliştirme Yaşam Döngüsü (SDLC) ilkeleri doğrultusunda, bireylerin <b>spor salonu antrenman performansını, kişiselleştirilmiş beslenme/takviye yönetimini, kiler envanteri tabanlı tarif önerisini ve bütçe kısıtlı akıllı alışverişini</b> tek bir kapalı çevrim karar destek sisteminde (<b>NEXUS FIT AI</b>) birleştirmektir. Vize raporunda belirlenen <b>9 ölçülebilir mühendislik hedefi (H-1 – H-9)</b> eksiksiz korunarak bu Güz Dönemi Final Raporunda ayrıntılı analiz, veri yönetimi, mimari, API, veritabanı, test ve DevOps tasarımına dönüştürülmüştür.</p>
+  <p>Bu projenin temel amacı; Yazılım Geliştirme Yaşam Döngüsü (SDLC) ilkeleri doğrultusunda, bireylerin <b>spor salonu antrenman performansını, kişiselleştirilmiş beslenme/takviye yönetimini, kiler envanteri tabanlı tarif önerisini ve bütçe kısıtlı akıllı alışverişini</b> tek bir kapalı çevrim karar destek sisteminde (<b>MOVA</b>) birleştirmektir. Vize raporunda belirlenen <b>9 ölçülebilir mühendislik hedefi (H-1 – H-9)</b> eksiksiz korunarak bu Güz Dönemi Final Raporunda ayrıntılı analiz, veri yönetimi, mimari, API, veritabanı, test ve DevOps tasarımına dönüştürülmüştür.</p>
 
   <div class="callout-amber">
     <div class="callout-title">Vize → Final Mimari Uyum Revizyonu (BLG403 Back-End Zorunluluğu)</div>
@@ -479,14 +479,14 @@ html_content = f"""<!DOCTYPE html>
       <tr><td><b>NFR-04</b></td><td>Güvenlik &amp; Gizlilik</td><td>Parolalar <b>BCrypt (cost≥10)</b> ile özetlenmeli, tüm uç noktalar <b>JWT (HS256, 24 saat)</b> ile korunmalı, yetkisiz erişimler <code>401/403</code> döndürmelidir.</td><td><span class="b b-hi">Yüksek</span></td><td>Spring Security Test + OWASP ZAP</td></tr>
       <tr><td><b>NFR-05</b></td><td>Güvenilirlik (Alerjen)</td><td>Alerjen Güvenlik Katmanı tüm öneri ve sepet çıktılarında <b>%0.0 sakıncalı öneri oranı</b> sağlamalıdır.</td><td><span class="b b-hi">Yüksek</span></td><td>Otomatik Regresyon &amp; Güvenlik Testi</td></tr>
       <tr><td><b>NFR-06</b></td><td>AI / ML Doğruluğu</td><td>RAG motoru <b>Precision@5 ≥ 0.80</b> ve <b>NDCG@5 ≥ 0.82</b>; NLP öğün ayrıştırıcı <b>Macro-F1 ≥ 0.85</b>, <b>MAE ≤ 45 kcal</b>; ILP sepet <b>≥ %15 tasarruf</b> hedeflemelidir.</td><td><span class="b b-hi">Yüksek</span></td><td>Python/Java Benchmark Test Paketi</td></tr>
-      <tr><td><b>NFR-07</b></td><td>Kullanılabilirlik</td><td>Yeni bir kullanıcı öğün kaydını <b>≤ 15 saniyede</b>, egzersiz ikamesini <b>≤ 2 tıklamada</b> tamamlayabilmeli; arayüz masaüstü ve mobilde (375px–1440px) bozulmadan çalışmalıdır.</td><td><span class="b b-med">Orta</span></td><td>Kullanıcı Görev Testi (SUS ≥ 80)</td></tr>
+      <tr><td><b>NFR-07</b></td><td>Kullanılabilirlik &amp; Tema</td><td>Yeni bir kullanıcı öğün kaydını <b>≤ 15 saniyede</b>, egzersiz ikamesini <b>≤ 2 tıklamada</b> tamamlayabilmeli; arayüz masaüstü/mobilde (375–1440px) bozulmamalı, <b>varsayılan Koyu (Dark)</b> tema ile açılıp tek tıkla <b>Açık (Light)</b> temaya geçebilmelidir.</td><td><span class="b b-med">Orta</span></td><td>Kullanıcı Görev Testi (SUS ≥ 80)</td></tr>
       <tr><td><b>NFR-08</b></td><td>Taşınabilirlik</td><td>Tüm sistem <code>docker compose up</code> tek komutuyla Windows, Linux ve macOS ortamlarında ek ücretli lisans gerektirmeden (0 TL) ayağa kalkabilmelidir.</td><td><span class="b b-med">Orta</span></td><td>Clean-Machine Docker Kurulum Testi</td></tr>
     </tbody>
   </table>
 
   <h2>4.5. UML Kullanım Senaryosu (Use Case) Diyagramı</h2>
   <p>Şekil 3, sistemin birincil aktörü olan Kullanıcı (Sporcu/Birey) ile ikincil sistem aktörleri (Spring AI &amp; ChromaDB, OR-Tools ILP &amp; Open Food Facts) arasındaki 14 kullanım senaryosunu ve zorunlu (<code>&lt;&lt;include&gt;&gt;</code>) / koşullu (<code>&lt;&lt;extend&gt;&gt;</code>) ilişkileri göstermektedir. Örneğin profil oluşturma her zaman BMR/TDEE hesabını içerirken (<code>include</code>), alet dolu olduğunda egzersiz ikamesi ve kreatin kullanımında +500 ml su güncellemesi koşullu olarak (<code>extend</code>) tetiklenir.</p>
-  {fig("design/diagrams/diag_03_use_case.png", "<b>Şekil 3:</b> NEXUS FIT AI UML Kullanım Senaryosu (Use Case) Diyagramı (UC-01 – UC-14).", max_h="125mm")}
+  {fig("design/diagrams/diag_03_use_case.png", "<b>Şekil 3:</b> MOVA UML Kullanım Senaryosu (Use Case) Diyagramı (UC-01 – UC-14).", max_h="125mm")}
 
   <h2>4.6. Kısıtlar, Varsayımlar ve Risk Analizi (B Planı)</h2>
   <ul>
@@ -622,16 +622,16 @@ html_content = f"""<!DOCTYPE html>
   <h1><span class="sec-num">6</span>Sistem Tasarımı</h1>
 
   <h2>6.1. Genel Sistem Mimarisi ve Katmanlı Mimari Gerekçesi</h2>
-  <p>NEXUS FIT AI, <b>İstemci–Sunucu (Client–Server)</b> ve <b>Çok Katmanlı Mimari (N-Tier Layered Architecture)</b> desenleri birleştirilerek tasarlanmıştır. Bu yaklaşımın tercih edilme gerekçeleri şunlardır: (1) React 18 SPA istemcisi ile Java Spring Boot 3.x sunucusunun REST/JSON üzerinden tamamen ayrıştırılması sayesinde ileride mobil (React Native/Flutter) istemci eklenmesi kolaylaşır; (2) ağır yapay zekâ (Spring AI + ChromaDB) ve yöneylem (Google OR-Tools) hesaplamaları sunucu tarafında izole edilerek istemci gecikmeleri (Risk R2) önlenir; (3) her katman (Controller, Service, Repository) bağımsız olarak JUnit 5 ve Mockito ile test edilebilir.</p>
-  {fig("design/diagrams/diag_01_system_architecture.png", "<b>Şekil 1:</b> NEXUS FIT AI Genel Sistem Mimarisi (React 18 ↔ Java Spring Boot 3.x ↔ SQLite + ChromaDB + Open Food Facts).", max_h="98mm")}
+  <p>MOVA, <b>İstemci–Sunucu (Client–Server)</b> ve <b>Çok Katmanlı Mimari (N-Tier Layered Architecture)</b> desenleri birleştirilerek tasarlanmıştır. Bu yaklaşımın tercih edilme gerekçeleri şunlardır: (1) React 18 SPA istemcisi ile Java Spring Boot 3.x sunucusunun REST/JSON üzerinden tamamen ayrıştırılması sayesinde ileride mobil (React Native/Flutter) istemci eklenmesi kolaylaşır; (2) ağır yapay zekâ (Spring AI + ChromaDB) ve yöneylem (Google OR-Tools) hesaplamaları sunucu tarafında izole edilerek istemci gecikmeleri (Risk R2) önlenir; (3) her katman (Controller, Service, Repository) bağımsız olarak JUnit 5 ve Mockito ile test edilebilir.</p>
+  {fig("design/diagrams/diag_01_system_architecture.png", "<b>Şekil 1:</b> MOVA Genel Sistem Mimarisi (React 18 ↔ Java Spring Boot 3.x ↔ SQLite + ChromaDB + Open Food Facts).", max_h="98mm")}
 
   <h2>6.2. Java Spring Boot Katman ve Paket Yapısı</h2>
-  <p>Back-end uygulaması Java 21 ve Spring Boot 3.3 üzerinde Maven proje yapısıyla kurgulanmıştır. Şekil 2'de görüldüğü gibi <code>com.nexusfit.api</code> ana paketi; <b>Controller</b> (REST uç noktaları ve <code>@Valid</code> DTO doğrulama), <b>Service</b> (Mifflin-St Jeor, Brzycki 1RM, Akıllı İkame, Kapalı Çevrim ve Supplement iş kuralları), <b>AI &amp; Optimization</b> (<code>AllergenGuardService</code>, <code>ChromaRagRecipeService</code>, <code>NlpMealParserService</code>, <code>OrToolsIlpBasketService</code>), <b>Repository</b> (Spring Data JPA arayüzleri), <b>Entity</b> (12 SQLite varlık sınıfı), <b>Security</b> (JWT filtresi) ve <b>Exception</b> (merkezi hata yakalama) paketlerine ayrılmıştır.</p>
+  <p>Back-end uygulaması Java 21 ve Spring Boot 3.3 üzerinde Maven proje yapısıyla kurgulanmıştır. Şekil 2'de görüldüğü gibi <code>com.mova.api</code> ana paketi; <b>Controller</b> (REST uç noktaları ve <code>@Valid</code> DTO doğrulama), <b>Service</b> (Mifflin-St Jeor, Brzycki 1RM, Akıllı İkame, Kapalı Çevrim ve Supplement iş kuralları), <b>AI &amp; Optimization</b> (<code>AllergenGuardService</code>, <code>ChromaRagRecipeService</code>, <code>NlpMealParserService</code>, <code>OrToolsIlpBasketService</code>), <b>Repository</b> (Spring Data JPA arayüzleri), <b>Entity</b> (12 SQLite varlık sınıfı), <b>Security</b> (JWT filtresi) ve <b>Exception</b> (merkezi hata yakalama) paketlerine ayrılmıştır.</p>
   {fig("design/diagrams/diag_02_springboot_layers.png", "<b>Şekil 2:</b> Java Spring Boot 3.x Katmanlı Mimari ve Maven Paket Hiyerarşisi.", max_h="96mm")}
 
   <div class="page-break"></div>
-  <h2>6.3. Front-End Tasarımı (React 18 SPA, Ekran Geçiş Akışı ve UI Mockup'ları)</h2>
-  <p>Kullanıcı arayüzü, piyasadaki ticari profesyonel spor uygulamalarının (Whoop, Hevy, Nike Training Club) yalın ve yüksek kontrastlı estetiğini temel alan <b>Mat Karbon &amp; Atletik Volt (Matte Carbon <code>#0B0B0D</code> + Volt <code>#C6F135</code>)</b> tasarım sistemiyle <b>React 18 + TypeScript + Tailwind CSS</b> için tasarlanmıştır. Yapay neon gradyanlar ve karmaşık teknik terimler yerine; ince çizgili vektör ikonlar, <code>tabular-nums</code> sayısal hizalama ve sade son-kullanıcı dili tercih edilmiştir. Atletik volt (<code>#C6F135</code>) ana eylem ve günlük ilerlemeyi, mercan-gül (<code>#FB7185</code>) antrenman eforunu, zümrüt yeşili (<code>#34D399</code>) alerjen güvenliği ve mutfak tasarrufunu, mavi (<code>#38BDF8</code>) ise hidrasyon takibini kodlamaktadır.</p>
+  <h2>6.3. Front-End Tasarımı (React 18 SPA, Ekran Geçiş Akışı, Dark/Light Tema ve UI Mockup'ları)</h2>
+  <p>Kullanıcı arayüzü, piyasadaki ticari profesyonel spor uygulamalarının (Whoop, Hevy, Nike Training Club) yalın ve yüksek kontrastlı estetiğini temel alan <b>Mat Karbon &amp; Atletik Volt (Matte Carbon <code>#0B0B0D</code> + Volt <code>#C6F135</code>)</b> tasarım sistemiyle <b>React 18 + TypeScript + Tailwind CSS</b> için tasarlanmıştır. Uygulama ilk açılışta (kullanıcı farklı bir tercih yapmadıkça) otomatik olarak <b>Koyu (Dark) Tema</b> ile başlar; sol menüde yer alan tek tıkla erişilebilir <b>Koyu / Açık Tema Anahtarı</b> sayesinde kullanıcı istediği an yüksek kontrastlı <b>Açık (Light) Tema</b>ya (<code>#F5F5F7</code> zemin + <code>#FFFFFF</code> kartlar) geçiş yapabilir ve tercihi <code>localStorage</code> üzerinde kalıcı olarak saklanır. Yapay neon gradyanlar ve teknik geliştirici jargonu yerine; ince çizgili vektör ikonlar, <code>tabular-nums</code> sayısal hizalama ve sade son-kullanıcı dili tercih edilmiştir.</p>
 
   {fig("design/diagrams/diag_14_ui_navigation_flow.png", "<b>Şekil 14:</b> Front-End Ekran Geçiş Akış Diyagramı (React Router v6 SPA Navigasyon Mimarisi).", max_h="96mm")}
 
@@ -640,17 +640,19 @@ html_content = f"""<!DOCTYPE html>
   {fig("design/mockups/ui_01_onboarding_profile.png", "<b>Şekil 15 (Ekran 1):</b> Giriş &amp; Biyometrik Profil Kurulumu — Mifflin-St Jeor canlı BMR/TDEE hesabı ve Alerjen Güvenlik Katmanı seçimi.", ui=True, max_h="105mm")}
 
   <div class="page-break"></div>
-  {fig("design/mockups/ui_02_dashboard_cockpit.png", "<b>Şekil 16 (Ekran 2):</b> Biyometrik Kokpit (Dashboard) — Kapalı çevrim kalori/protein halkası (&lt;300 ms), kreatin +500 ml su çubuğu ve Spring AI doğal dil (NER) hızlı öğün girişi.", ui=True, max_h="108mm")}
+  {fig("design/mockups/ui_02_dashboard_cockpit.png", "<b>Şekil 16a (Ekran 2 — Varsayılan Koyu Tema):</b> Günlük Kokpit — Kalori/protein dengesi, kreatin +500 ml su takibi, hızlı doğal dil öğün girişi ve sol menüde Koyu/Açık tema anahtarı.", ui=True, max_h="104mm")}
 
-  {fig("design/mockups/ui_03_gymfit_1rm_substitute.png", "<b>Şekil 17 (Ekran 3):</b> GymFit Studio — Kişiselleştirilmiş split, Brzycki 1RM kuvvet gelişim eğrisi, haftalık hacim ve sağ panelde tek tıkla 'Alet Dolu → Akıllı Egzersiz İkame Motoru'.", ui=True, max_h="108mm")}
-
-  <div class="page-break"></div>
-  {fig("design/mockups/ui_04_pantry_rag_recipes.png", "<b>Şekil 18 (Ekran 4):</b> Akıllı Mutfak &amp; Kiler — ChromaDB + all-MiniLM-L6-v2 RAG semantik tarif önerisi, %0 alerjen güvenlik rozeti ve eksik malzemelerin ILP sepetine aktarımı.", ui=True, max_h="108mm")}
-
-  {fig("design/mockups/ui_05_ilp_shopping_cart.png", "<b>Şekil 19 (Ekran 5):</b> Bütçe Kısıtlı ILP Akıllı Alışveriş Sepeti — Kiler düşümlü liste, Google OR-Tools maliyet/protein analitiği (%23.1 tasarruf) ve gevşetilmiş kısıt (Risk R3) güvencesi.", ui=True, max_h="108mm")}
+  {fig("design/mockups/ui_02_dashboard_light.png", "<b>Şekil 16b (Ekran 2 — Açık / Light Tema Modu):</b> Kullanıcının tek tıkla Açık temaya geçmesi durumunda aynı kokpit ekranının yüksek kontrastlı gündüz görünümü.", ui=True, max_h="104mm")}
 
   <div class="page-break"></div>
-  {fig("design/mockups/ui_06_supplements_analytics.png", "<b>Şekil 20 (Ekran 6):</b> Akıllı Supplement Takipçisi &amp; Haftalık Analitik — Whey (+25g protein), Kreatin (+500 ml otomatik su hedefi) ve 7 günlük kalori/hacim karnesi.", ui=True, max_h="104mm")}
+  {fig("design/mockups/ui_03_gymfit_1rm_substitute.png", "<b>Şekil 17 (Ekran 3):</b> Antrenman Ekranı — Kişiselleştirilmiş split, Brzycki 1RM kuvvet gelişim eğrisi, haftalık hacim ve sağ panelde tek tıkla 'Alet Dolu mu? Hemen Değiştir' ikame motoru.", ui=True, max_h="106mm")}
+
+  {fig("design/mockups/ui_04_pantry_rag_recipes.png", "<b>Şekil 18 (Ekran 4):</b> Mutfağım &amp; Akıllı Tarifler — Evdeki malzemelerle ChromaDB RAG tarif eşleştirme, %0 alerjen güvenlik kalkanı ve eksik malzemelerin sepete aktarımı.", ui=True, max_h="106mm")}
+
+  <div class="page-break"></div>
+  {fig("design/mockups/ui_05_ilp_shopping_cart.png", "<b>Şekil 19 (Ekran 5):</b> Haftalık Alışveriş Sepeti — Kiler düşümlü liste, bütçe sınırı ve tasarruf analitiği (%23,1 tasarruf) ile esnek bütçe güvencesi.", ui=True, max_h="106mm")}
+
+  {fig("design/mockups/ui_06_supplements_analytics.png", "<b>Şekil 20 (Ekran 6):</b> Takviyeler &amp; Haftalık İlerleme — Whey (+25g protein), Kreatin (+500 ml otomatik su hedefi) ve 7 günlük kalori/hacim özeti.", ui=True, max_h="104mm")}
 
   <h2>6.4. Back-End REST API Tasarım Tablosu (22 Uç Nokta)</h2>
   <p>Tüm API uç noktaları <code>/api/v1</code> ön eki altında RESTful standartlara uygun olarak tasarlanmıştır. <code>/auth/*</code> dışındaki tüm uç noktalar <code>Authorization: Bearer &lt;JWT&gt;</code> başlığı gerektirir. Hatalar RFC 7807 (<code>ProblemDetail</code>) standardında <code>400</code> (doğrulama), <code>401</code> (yetkisiz), <code>403</code> (yasak), <code>404</code> (bulunamadı) ve <code>422</code> (iş kuralı/kısıt hatası) kodlarıyla döndürülür.</p>
@@ -842,7 +844,7 @@ html_content = f"""<!DOCTYPE html>
   </ul>
 
   <h2>9.2. DevOps Pipeline Diyagramı ve Araç Seçimi Gerekçeleri</h2>
-  {fig("design/diagrams/diag_13_devops_pipeline.png", "<b>Şekil 13:</b> NEXUS FIT AI DevOps ve DevSecOps CI/CD Otomasyon Hattı, Docker Topolojisi ve İzleme Mimarisi.", max_h="95mm")}
+  {fig("design/diagrams/diag_13_devops_pipeline.png", "<b>Şekil 13:</b> MOVA DevOps ve DevSecOps CI/CD Otomasyon Hattı, Docker Topolojisi ve İzleme Mimarisi.", max_h="95mm")}
 
   <div class="tbl-caption">Tablo 15 — CI/CD Adımları, Seçilen DevOps Araçları ve Tercih Gerekçeleri</div>
   <table class="data-table">
@@ -867,7 +869,7 @@ html_content = f"""<!DOCTYPE html>
   <h1><span class="sec-num">10</span>Sonuç ve Kaynakça</h1>
 
   <h2>10.1. Sonuç ve Bahar Dönemine Geçiş Yol Haritası</h2>
-  <p>Bu Güz Dönemi Final Analiz ve Tasarım Raporu kapsamında, <b>NEXUS FIT AI (Yapay Zekâ Tabanlı Kişiselleştirilmiş Beslenme, Egzersiz ve Akıllı Alışveriş Asistanı)</b> projesinin gereksinim analizi, veri mühendisliği, teknik sistem mimarisi, arayüz tasarımı, test/kabul stratejisi, 28 haftalık proje yönetimi ve DevOps planlaması uçtan uca tamamlanmıştır.</p>
+  <p>Bu Güz Dönemi Final Analiz ve Tasarım Raporu kapsamında, <b>MOVA (Yapay Zekâ Tabanlı Kişiselleştirilmiş Beslenme, Egzersiz ve Akıllı Alışveriş Asistanı)</b> projesinin gereksinim analizi, veri mühendisliği, teknik sistem mimarisi, arayüz tasarımı, test/kabul stratejisi, 28 haftalık proje yönetimi ve DevOps planlaması uçtan uca tamamlanmıştır.</p>
   <p>Vize raporunda taahhüt edilen <b>9 ölçülebilir hedefin tamamı</b> (Mifflin-St Jeor metabolik profilleme, kişiselleştirilmiş split ve akıllı egzersiz ikamesi, Brzycki 1RM ve hacim analitiği, ChromaDB + <code>all-MiniLM-L6-v2</code> RAG tarif önerisi, %0 ihlal garantili Alerjen Güvenlik Katmanı, &lt;300 ms kapalı çevrim kalori/protein senkronizasyonu, kreatin +500 ml otomatik sulu akıllı supplement takibi, doğal dil NER öğün kaydı ve bütçe kısıtlı ILP sepet optimizasyonu) BLG403 zorunlu back-end standardı olan <b>Java Spring Boot 3.x</b>, modern <b>React 18</b> arayüzü ve hafif yerel <b>SQLite + ChromaDB</b> altyapısı üzerinde eksiksiz modellenmiştir. Ayrıca gerçek veri kümelerindeki tüm eksik ve aykırı değerler (<code>turkish_recipes_3320.json</code> ve <code>exercises.json</code>) tekrar üretilebilir Python ön işleme hattıyla temizlenerek %0 eksik değer düzeyine indirilmiştir.</p>
   <p>Bahar dönemine girerken hiçbir mimari belirsizlik bırakılmamış olup; 12 SQLite tablosu, 22 REST API uç noktası, 20 test senaryosu, 6 yüksek çözünürlüklü React ekran tasarımı ve GitHub Actions + Docker Compose hattı doğrudan uygulama (implementation) fazına hazır yol haritası olarak teslim edilmektedir.</p>
 
@@ -892,7 +894,7 @@ html_content = f"""<!DOCTYPE html>
 
   <div class="callout-green" style="margin-top:16px;">
     <div class="callout-title" style="color:#065F46;">Akademik Dürüstlük Beyanı</div>
-    Bu raporda yer alan tüm analizler, diyagramlar, arayüz tasarımları, veri ön işleme sonuçları ve değerlendirme planı doğrudan NEXUS FIT AI bitirme projesi kapsamında hazırlanmış; yararlanılan tüm akademik çalışmalar, veri kümeleri ve teknik dokümantasyonlar APA 7 standartlarına uygun olarak kaynaklandırılmıştır.
+    Bu raporda yer alan tüm analizler, diyagramlar, arayüz tasarımları, veri ön işleme sonuçları ve değerlendirme planı doğrudan MOVA bitirme projesi kapsamında hazırlanmış; yararlanılan tüm akademik çalışmalar, veri kümeleri ve teknik dokümantasyonlar APA 7 standartlarına uygun olarak kaynaklandırılmıştır.
   </div>
 </section>
 

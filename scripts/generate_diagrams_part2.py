@@ -433,7 +433,7 @@ d11 = """
         <!-- Data Components -->
         <rect x="885" y="20" width="250" height="58" rx="10" fill="#F1F5F9" stroke="#334155" stroke-width="1.8"/>
         <text x="1010" y="46" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">&lt;&lt;database&gt;&gt; SQLite</text>
-        <text x="1010" y="64" text-anchor="middle" fill="#475569" font-size="10">JDBC • nexusfit.db</text>
+        <text x="1010" y="64" text-anchor="middle" fill="#475569" font-size="10">JDBC • mova.db</text>
 
         <rect x="885" y="92" width="250" height="58" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
         <text x="1010" y="118" text-anchor="middle" fill="#4C1D95" font-size="12" font-weight="800">&lt;&lt;vectorstore&gt;&gt; ChromaDB</text>
@@ -675,8 +675,8 @@ d13 = """
       <rect x="752" y="34" width="205" height="32" rx="14" fill="#0E7490"/><rect x="752" y="52" width="205" height="14" fill="#0E7490"/>
       <text x="854" y="55" text-anchor="middle" fill="#FFF" font-size="11.5" font-weight="800">4. Paketleme (Docker)</text>
       <text x="854" y="90" text-anchor="middle" fill="#155E75" font-size="12.5" font-weight="800">Multi-Stage Docker</text>
-      <text x="854" y="114" text-anchor="middle" fill="#334155" font-size="10.5">• nexusfit-api (JDK21 Alpine)</text>
-      <text x="854" y="132" text-anchor="middle" fill="#334155" font-size="10.5">• nexusfit-web (Nginx+React)</text>
+      <text x="854" y="114" text-anchor="middle" fill="#334155" font-size="10.5">• mova-api (JDK21 Alpine)</text>
+      <text x="854" y="132" text-anchor="middle" fill="#334155" font-size="10.5">• mova-web (Nginx+React)</text>
       <text x="854" y="150" text-anchor="middle" fill="#334155" font-size="10.5">• chromadb:latest</text>
       <text x="854" y="172" text-anchor="middle" fill="#0E7490" font-size="10.5" font-weight="700">GHCR Registry Push</text>
       <text x="854" y="192" text-anchor="middle" fill="#64748B" font-size="9.5" class="mono">docker-compose.yml</text>

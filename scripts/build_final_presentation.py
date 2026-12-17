@@ -116,7 +116,7 @@ def add_header(slide, title, subtitle, slide_no, dark=False):
     add_rect(slide, 0, 0, 13.333, 0.08, C_VIOLET_BRIGHT if dark else C_PURPLE, rounded=False)
     # Brand badge
     add_rect(slide, 0.55, 0.30, 0.42, 0.42, C_VIOLET_BRIGHT if dark else C_PURPLE_DEEP)
-    add_text(slide, 0.55, 0.32, 0.42, 0.38, "N", size=18, bold=True, color=C_BG_DARK if dark else C_WHITE, align=PP_ALIGN.CENTER)
+    add_text(slide, 0.55, 0.32, 0.42, 0.38, "M", size=18, bold=True, color=C_BG_DARK if dark else C_WHITE, align=PP_ALIGN.CENTER)
 
     t_col = C_WHITE if dark else C_PURPLE_DEEP
     s_col = C_MUTED_LIGHT if dark else C_MUTED
@@ -131,7 +131,7 @@ def add_header(slide, title, subtitle, slide_no, dark=False):
 
     # Footer
     f_col = C_MUTED_LIGHT if dark else C_MUTED
-    add_text(slide, 0.55, 7.12, 8.5, 0.28, "NEXUS FIT AI  •  BLG403 Uygulama Projesi (Güz Final)  •  Elif Kavak (231201024)", size=9, color=f_col)
+    add_text(slide, 0.55, 7.12, 8.5, 0.28, "MOVA  •  BLG403 Uygulama Projesi (Güz Final)  •  Elif Kavak (231201024)", size=9, color=f_col)
     add_text(slide, 9.5, 7.12, 3.35, 0.28, "Java Spring Boot 3.x  |  React 18  |  SQLite + ChromaDB", size=9, bold=True, color=C_VIOLET_BRIGHT if dark else C_PURPLE, align=PP_ALIGN.RIGHT)
 
 
@@ -159,8 +159,8 @@ s1 = prs.slides.add_slide(BLANK)
 set_bg(s1, C_BG_DARK)
 add_rect(s1, 0, 0, 13.333, 0.14, C_VIOLET_BRIGHT, rounded=False)
 add_rect(s1, 0.75, 0.85, 0.85, 0.85, C_VIOLET_BRIGHT)
-add_text(s1, 0.75, 0.90, 0.85, 0.75, "N", size=38, bold=True, color=C_BG_DARK, align=PP_ALIGN.CENTER)
-add_text(s1, 1.80, 0.92, 6.0, 0.40, "NEXUS FIT AI", size=22, bold=True, color=C_VIOLET_BRIGHT)
+add_text(s1, 0.75, 0.90, 0.85, 0.75, "M", size=38, bold=True, color=C_BG_DARK, align=PP_ALIGN.CENTER)
+add_text(s1, 1.80, 0.92, 6.0, 0.40, "MOVA", size=22, bold=True, color=C_VIOLET_BRIGHT)
 add_text(s1, 1.80, 1.32, 8.0, 0.35, "İSTANBUL RUMELİ ÜNİVERSİTESİ • BİLGİSAYAR MÜHENDİSLİĞİ • BLG403 GÜZ FİNALİ", size=11, bold=True, color=C_MUTED_LIGHT)
 
 add_text(s1, 0.75, 2.25, 11.8, 1.35, "Yapay Zekâ Tabanlı Kişiselleştirilmiş Beslenme,\nEgzersiz ve Akıllı Alışveriş Asistanı", size=34, bold=True, color=C_WHITE)
@@ -180,7 +180,7 @@ add_rect(s1, 0.75, 5.55, 11.83, 1.25, C_CARD_DARK, border_color=C_PURPLE, border
 add_text(s1, 1.05, 5.75, 3.6, 0.85, "Öğrenci\nElif Kavak (231201024)", size=13, bold=True, color=C_WHITE)
 add_text(s1, 4.85, 5.75, 4.2, 0.85, "Danışman Öğretim Üyesi\nAsst. Prof. Dr. Somaiyeh Dehghan", size=13, bold=True, color=C_WHITE)
 add_text(s1, 9.25, 5.75, 3.1, 0.85, "Teslim Tarihi\n27 Aralık 2026", size=13, bold=True, color=C_VIOLET_BRIGHT, align=PP_ALIGN.RIGHT)
-add_notes(s1, "Merhaba hocam. Bugün BLG403 Uygulama Projesi Güz Dönemi Finali kapsamında, NEXUS FIT AI projesinin gereksinim analizini, gerçek veri temizliği bulgularını, Java Spring Boot ve React tabanlı sistem tasarımını, test ve DevOps planını sunacağım.")
+add_notes(s1, "Merhaba hocam. Bugün BLG403 Uygulama Projesi Güz Dönemi Finali kapsamında, MOVA projesinin gereksinim analizini, gerçek veri temizliği bulgularını, Java Spring Boot ve React tabanlı sistem tasarımını, test ve DevOps planını sunacağım.")
 
 # ==============================================================================
 # SLIDE 2: PROBLEM TANIMI & PAZAR BOŞLUĞU
@@ -205,7 +205,7 @@ for i, (ct, col, desc) in enumerate(cards):
 
 # Bottom Competitor Comparison Strip
 add_rect(s2, 0.55, 4.90, 12.23, 1.92, C_WHITE, border_color=C_PURPLE, border_pt=1.5)
-add_text(s2, 0.80, 5.05, 11.7, 0.36, "Pazar Karşılaştırması: Neden Bütünleşik NEXUS FIT AI?", size=14, bold=True, color=C_PURPLE_DEEP)
+add_text(s2, 0.80, 5.05, 11.7, 0.36, "Pazar Karşılaştırması: Neden Bütünleşik MOVA?", size=14, bold=True, color=C_PURPLE_DEEP)
 add_bullets(s2, 0.80, 5.45, 11.7, 1.30, [
     ("MyFitnessPal / FatSecret:", "Geniş besin veritabanı var; ancak kiler tabanlı RAG tarif motoru ve 1RM/progresif aşırı yükleme takibi yok."),
     ("Fitbod / Strong:", "Güçlü antrenman planlayıcısı; ancak beslenme, kalori senkronizasyonu ve akıllı alışveriş modülü hiç yok."),
@@ -342,17 +342,17 @@ add_notes(s9, "İlişkisel veritabanımızda 12 normalize SQLite tablosu tasarla
 # SLIDE 10: ARAYÜZ TASARIMI 1/3 — KOKPİT & PROFİL (DARK VIOLET SHOWCASE)
 # ==============================================================================
 s10 = prs.slides.add_slide(BLANK)
-add_header(s10, "Front-End Tasarımı (1/3): Biyometrik Kokpit & Profil", "Mat Karbon & Atletik Volt (Whoop Pro) ticari ürün dili — Sıfır emoji, vektör ikonlar ve sade kullanıcı akışı", 10, dark=True)
+add_header(s10, "Front-End Tasarımı (1/3): Günlük Kokpit — Koyu (Varsayılan) & Açık Tema", "Mova Mat Karbon & Atletik Volt tasarım dili — Otomatik Koyu açılış + tek tıkla Açık (Light) tema geçişi", 10, dark=True)
 add_pic_fit(s10, "design/mockups/ui_02_dashboard_cockpit.png", 0.45, 1.15, 7.60, 5.65)
-add_pic_fit(s10, "design/mockups/ui_01_onboarding_profile.png", 8.20, 1.15, 4.65, 3.05)
+add_pic_fit(s10, "design/mockups/ui_02_dashboard_light.png", 8.20, 1.15, 4.65, 3.05)
 add_rect(s10, 8.20, 4.35, 4.65, 2.45, C_CARD_DARK, border_color=C_VIOLET_BRIGHT, border_pt=1.3)
-add_text(s10, 8.40, 4.48, 4.25, 0.34, "Ticari Ürün Tasarım Kararları", size=13, bold=True, color=C_VIOLET_BRIGHT)
+add_text(s10, 8.40, 4.48, 4.25, 0.34, "Mova Ürün Tasarım Kararları", size=13, bold=True, color=C_VIOLET_BRIGHT)
 add_bullets(s10, 8.40, 4.86, 4.25, 1.85, [
-    ("Yalın Renk Dili:", "Mat karbon zeminde Atletik Volt=Hedef, Gül=Spor Eforu, Yeşil=Alerjen Güvenliği, Mavi=Su."),
-    ("Gerçek Son-Kullanıcı Dili:", "Geliştirici jargonu yerine sade, satılabilir ürün metinleri ve vektör ikonlar."),
+    ("Otomatik Koyu + Light Mod:", "İlk açılışta otomatik Koyu (Whoop Matte) başlar; tek tıkla Açık temaya geçer."),
+    ("Sade Son-Kullanıcı Dili:", "Sıfır emoji, ince SVG ikonlar ve gerçek satılabilir ürün akışı."),
     ("Alerjen Kalkanı:", "Profilde seçilen kısıtlar 2.256 riskli tarifi otomatik gizler.")
 ], size=10.8, color=C_WHITE, bullet_color=C_VIOLET_BRIGHT, spacing=5)
-add_notes(s10, "Kullanıcı arayüzünü Whoop ve Hevy gibi profesyonel spor uygulamalarının yalın estetiğiyle Mat Karbon ve Atletik Volt temasında tasarladık. Sol tarafta günlük kalori dengesi, su takibi ve doğal dil hızlı öğün girişini; sağda ise profil ve alerjen koruma ekranını görüyorsunuz.")
+add_notes(s10, "Mova arayüzünü Whoop ve Hevy gibi profesyonel spor uygulamalarının yalın estetiğiyle tasarladık. Uygulama kullanıcı seçim yapmazsa otomatik Koyu (Mat Karbon + Volt) temada açılır; sağ üstte görüldüğü gibi tek tıkla yüksek kontrastlı Açık (Light) temaya geçilebilir.")
 
 # ==============================================================================
 # SLIDE 11: ARAYÜZ TASARIMI 2/3 — GYMFIT STUDIO & AKILLI İKAME

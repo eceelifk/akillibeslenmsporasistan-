@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+
+# Large raw datasets (exceeds GitHub 100MB file size limit)
+data/RAW_recipes.csv
+
+# Draft reports (keep local only)
+BLG403_Vize_Raporu_Taslagi.md
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

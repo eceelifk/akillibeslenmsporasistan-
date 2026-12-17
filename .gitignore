@@ -12,8 +12,11 @@ env/
 # Large raw datasets (exceeds GitHub 100MB file size limit)
 data/RAW_recipes.csv
 
-# Draft reports (keep local only)
+# Draft & personal-ID submission files (upload to UZEM, keep local)
 BLG403_Vize_Raporu_Taslagi.md
+deliverables/
+design/diagrams_html/
+design/mockups_html/
 
 # IDE / OS
 .vscode/

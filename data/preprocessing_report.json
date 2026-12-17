@@ -1,0 +1,90 @@
+{
+  "turkish_recipes": {
+    "total_records": 3320,
+    "before_nulls": {
+      "porsiyon": 3252,
+      "hazirlik_suresi_dk": 2968,
+      "pisirme_suresi_dk": 1794,
+      "pisirme_yontemi": 253
+    },
+    "after_nulls": {
+      "porsiyon": 0,
+      "hazirlik_suresi_dk": 0,
+      "pisirme_suresi_dk": 0,
+      "pisirme_yontemi": 0
+    },
+    "outliers_fixed": {
+      "hazirlik_suresi_dk": 15,
+      "pisirme_suresi_dk": 9
+    },
+    "regex_recovered": {
+      "porsiyon": 0,
+      "pisirme_suresi_dk": 613,
+      "pisirme_yontemi": 33
+    },
+    "median_imputed": {
+      "porsiyon": 3252,
+      "hazirlik_suresi_dk": 2968,
+      "pisirme_suresi_dk": 1181,
+      "pisirme_yontemi": 220
+    },
+    "allergen_distribution": {
+      "sut_laktoz": 2048,
+      "gluten": 1924,
+      "yumurta": 1287,
+      "kuruyemis": 570,
+      "susam": 256,
+      "balik_deniz_urunu": 31,
+      "soya": 15
+    },
+    "allergen_free_count": 638,
+    "category_medians_used": {
+      "hazirlik_suresi_dk": {
+        "ana yemek": 30,
+        "çorba": 15,
+        "tatlı": 20,
+        "içecek": 10,
+        "atıştırmalık": 30,
+        "salata": 30,
+        "turşu": 20,
+        "kahvaltı": 15
+      },
+      "pisirme_suresi_dk": {
+        "ana yemek": 25,
+        "çorba": 20,
+        "salata": 0,
+        "tatlı": 25,
+        "kahvaltı": 20,
+        "atıştırmalık": 25,
+        "içecek": 0,
+        "turşu": 0
+      },
+      "porsiyon": {
+        "ana yemek": 5,
+        "çorba": 4,
+        "salata": 4,
+        "tatlı": 3,
+        "kahvaltı": 3,
+        "atıştırmalık": 4,
+        "içecek": 1,
+        "turşu": 8
+      }
+    }
+  },
+  "exercises": {
+    "total_records": 876,
+    "before_nulls": {
+      "equipment": 77,
+      "force": 30,
+      "mechanic": 87,
+      "instructions": 5
+    },
+    "after_nulls": {
+      "equipment": 0,
+      "force": 0,
+      "mechanic": 0,
+      "instructions": 0
+    },
+    "met_values_assigned": 876
+  }
+}

@@ -9,16 +9,28 @@ venv/
 env/
 .env
 
+# Node / React
+frontend/node_modules/
+frontend/dist/
+
 # Large raw datasets (exceeds GitHub 100MB file size limit)
 data/RAW_recipes.csv
 
-# Draft & personal-ID submission files (upload to UZEM, keep local)
+# Legacy prototype & local generator scripts
+app.py
+test_prototype.py
 BLG403_Vize_Raporu_Taslagi.md
 deliverables/
 design/diagrams_html/
 design/mockups_html/
 design/theme_samples/
 design/theme_samples_html/
+scripts/build_final_report_pdf.py
+scripts/build_final_presentation.py
+scripts/generate_diagrams_part1.py
+scripts/generate_diagrams_part2.py
+scripts/generate_ui_mockups.py
+scripts/generate_theme_samples.py
 
 # IDE / OS
 .vscode/

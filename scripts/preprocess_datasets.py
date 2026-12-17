@@ -1,15 +1,6 @@
 """
-BLG403 - Veri Ön İşleme, Eksik Değer Doldurma (Imputation), Aykırı Değer Temizliği
-ve Alerjen / MET Zenginleştirme Betiği.
-
-Girdiler:
-  - data/turkish_recipes_3320.json (3.320 yerel Türk tarifi)
-  - data/exercises.json (876 biyomekanik egzersiz)
-
-Çıktılar:
-  - data/turkish_recipes_cleaned.json
-  - data/exercises_cleaned.json
-  - data/preprocessing_report.json
+Tarif ve egzersiz veri setlerindeki eksik ve aykiri degerleri temizler,
+alerjen ve MET alanlarini ekleyip temiz JSON dosyalarini uretir.
 """
 
 import json

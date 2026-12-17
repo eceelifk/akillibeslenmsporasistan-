@@ -19,21 +19,21 @@ prs.slide_width = Inches(13.333)
 prs.slide_height = Inches(7.5)
 BLANK = prs.slide_layouts[6]
 
-# Renk Paleti
-C_BG_DARK = RGBColor(0x0B, 0x0D, 0x18)
-C_CARD_DARK = RGBColor(0x14, 0x17, 0x29)
-C_BG_LIGHT = RGBColor(0xFA, 0xF8, 0xFF)
+# Renk Paleti (Whoop / Hevy Pro Matte — Mat Karbon & Atletik Volt)
+C_BG_DARK = RGBColor(0x0B, 0x0B, 0x0D)
+C_CARD_DARK = RGBColor(0x15, 0x15, 0x19)
+C_BG_LIGHT = RGBColor(0xF8, 0xFA, 0xFC)
 C_WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-C_PURPLE_DEEP = RGBColor(0x4C, 0x1D, 0x95)
-C_PURPLE = RGBColor(0x7C, 0x3A, 0xED)
-C_VIOLET_BRIGHT = RGBColor(0xA8, 0x55, 0xF7)
-C_LAVENDER = RGBColor(0xDD, 0xD6, 0xFE)
-C_PINK = RGBColor(0xEC, 0x48, 0x99)
-C_EMERALD = RGBColor(0x10, 0xB9, 0x81)
-C_CYAN = RGBColor(0x06, 0xB6, 0xD4)
+C_PURPLE_DEEP = RGBColor(0x11, 0x18, 0x27)
+C_PURPLE = RGBColor(0x4C, 0x1D, 0x95)
+C_VIOLET_BRIGHT = RGBColor(0xC6, 0xF1, 0x35)  # Athletic Volt Lime on dark slides!
+C_LAVENDER = RGBColor(0xD4, 0xD4, 0xD8)
+C_PINK = RGBColor(0xFB, 0x71, 0x85)
+C_EMERALD = RGBColor(0x34, 0xD3, 0x99)
+C_CYAN = RGBColor(0x38, 0xBD, 0xF8)
 C_SLATE = RGBColor(0x1E, 0x29, 0x3B)
 C_MUTED = RGBColor(0x64, 0x74, 0x8B)
-C_MUTED_LIGHT = RGBColor(0x94, 0xA3, 0xB8)
+C_MUTED_LIGHT = RGBColor(0xA1, 0xA1, 0xAA)
 
 
 def set_bg(slide, color):
@@ -113,10 +113,10 @@ def add_bullets(slide, x, y, w, h, items, size=13, color=C_SLATE, bullet_color=C
 def add_header(slide, title, subtitle, slide_no, dark=False):
     set_bg(slide, C_BG_DARK if dark else C_BG_LIGHT)
     # Top accent bar
-    add_rect(slide, 0, 0, 13.333, 0.08, C_PURPLE, rounded=False)
+    add_rect(slide, 0, 0, 13.333, 0.08, C_VIOLET_BRIGHT if dark else C_PURPLE, rounded=False)
     # Brand badge
-    add_rect(slide, 0.55, 0.30, 0.42, 0.42, C_PURPLE)
-    add_text(slide, 0.55, 0.32, 0.42, 0.38, "N", size=18, bold=True, color=C_WHITE, align=PP_ALIGN.CENTER)
+    add_rect(slide, 0.55, 0.30, 0.42, 0.42, C_VIOLET_BRIGHT if dark else C_PURPLE_DEEP)
+    add_text(slide, 0.55, 0.32, 0.42, 0.38, "N", size=18, bold=True, color=C_BG_DARK if dark else C_WHITE, align=PP_ALIGN.CENTER)
 
     t_col = C_WHITE if dark else C_PURPLE_DEEP
     s_col = C_MUTED_LIGHT if dark else C_MUTED
@@ -125,8 +125,8 @@ def add_header(slide, title, subtitle, slide_no, dark=False):
 
     # Slide number pill
     pill_bg = C_CARD_DARK if dark else RGBColor(0xED, 0xE9, 0xFE)
-    pill_tx = C_LAVENDER if dark else C_PURPLE_DEEP
-    add_rect(slide, 12.05, 0.32, 0.80, 0.34, pill_bg, border_color=C_PURPLE, border_pt=1)
+    pill_tx = C_VIOLET_BRIGHT if dark else C_PURPLE
+    add_rect(slide, 12.05, 0.32, 0.80, 0.34, pill_bg, border_color=C_VIOLET_BRIGHT if dark else C_PURPLE, border_pt=1)
     add_text(slide, 12.05, 0.34, 0.80, 0.30, f"{slide_no} / 18", size=10.5, bold=True, color=pill_tx, align=PP_ALIGN.CENTER)
 
     # Footer
@@ -157,9 +157,9 @@ def add_pic_fit(slide, img_path, x, y, max_w, max_h):
 # ==============================================================================
 s1 = prs.slides.add_slide(BLANK)
 set_bg(s1, C_BG_DARK)
-add_rect(s1, 0, 0, 13.333, 0.14, C_PURPLE, rounded=False)
-add_rect(s1, 0.75, 0.85, 0.85, 0.85, C_PURPLE)
-add_text(s1, 0.75, 0.90, 0.85, 0.75, "N", size=38, bold=True, color=C_WHITE, align=PP_ALIGN.CENTER)
+add_rect(s1, 0, 0, 13.333, 0.14, C_VIOLET_BRIGHT, rounded=False)
+add_rect(s1, 0.75, 0.85, 0.85, 0.85, C_VIOLET_BRIGHT)
+add_text(s1, 0.75, 0.90, 0.85, 0.75, "N", size=38, bold=True, color=C_BG_DARK, align=PP_ALIGN.CENTER)
 add_text(s1, 1.80, 0.92, 6.0, 0.40, "NEXUS FIT AI", size=22, bold=True, color=C_VIOLET_BRIGHT)
 add_text(s1, 1.80, 1.32, 8.0, 0.35, "İSTANBUL RUMELİ ÜNİVERSİTESİ • BİLGİSAYAR MÜHENDİSLİĞİ • BLG403 GÜZ FİNALİ", size=11, bold=True, color=C_MUTED_LIGHT)
 
@@ -342,17 +342,17 @@ add_notes(s9, "İlişkisel veritabanımızda 12 normalize SQLite tablosu tasarla
 # SLIDE 10: ARAYÜZ TASARIMI 1/3 — KOKPİT & PROFİL (DARK VIOLET SHOWCASE)
 # ==============================================================================
 s10 = prs.slides.add_slide(BLANK)
-add_header(s10, "Front-End Tasarımı (1/3): Biyometrik Kokpit & Profil", "Atletik Koyu Obsidyen & Kraliyet Moru React 18 tasarım dili — Kapalı Çevrim Halka & NLP Öğün Girişi", 10, dark=True)
+add_header(s10, "Front-End Tasarımı (1/3): Biyometrik Kokpit & Profil", "Mat Karbon & Atletik Volt (Whoop Pro) ticari ürün dili — Sıfır emoji, vektör ikonlar ve sade kullanıcı akışı", 10, dark=True)
 add_pic_fit(s10, "design/mockups/ui_02_dashboard_cockpit.png", 0.45, 1.15, 7.60, 5.65)
 add_pic_fit(s10, "design/mockups/ui_01_onboarding_profile.png", 8.20, 1.15, 4.65, 3.05)
-add_rect(s10, 8.20, 4.35, 4.65, 2.45, C_CARD_DARK, border_color=C_PURPLE, border_pt=1.3)
-add_text(s10, 8.40, 4.48, 4.25, 0.34, "Ekran Tasarım Kararları", size=13, bold=True, color=C_VIOLET_BRIGHT)
+add_rect(s10, 8.20, 4.35, 4.65, 2.45, C_CARD_DARK, border_color=C_VIOLET_BRIGHT, border_pt=1.3)
+add_text(s10, 8.40, 4.48, 4.25, 0.34, "Ticari Ürün Tasarım Kararları", size=13, bold=True, color=C_VIOLET_BRIGHT)
 add_bullets(s10, 8.40, 4.86, 4.25, 1.85, [
-    ("Renk Kodlaması:", "Mor=AI/Hedef, Pembe=Spor Eforu, Yeşil=Alerjen Güvenliği, Mavi=Hidrasyon."),
-    ("Tek Satır NLP:", "Serbest cümle anında 3 besin kartına ayrışır."),
-    ("Alerjen Kalkanı:", "Onboarding'de seçilen kısıtlar 2.256 riskli tarifi otomatik eler.")
-], size=10.8, color=C_WHITE, bullet_color=C_PINK, spacing=5)
-add_notes(s10, "Kullanıcı arayüzünü modern fitness uygulamalarının estetiğine uygun koyu obsidyen ve kraliyet moru temasıyla tasarladık. Sol tarafta kapalı çevrim kalori halkasını, kreatin +500 ml su göstergesini ve doğal dil öğün ayrıştırıcısını; sağda ise Mifflin-St Jeor ve Alerjen Kalkanı kurulum ekranını görüyorsunuz.")
+    ("Yalın Renk Dili:", "Mat karbon zeminde Atletik Volt=Hedef, Gül=Spor Eforu, Yeşil=Alerjen Güvenliği, Mavi=Su."),
+    ("Gerçek Son-Kullanıcı Dili:", "Geliştirici jargonu yerine sade, satılabilir ürün metinleri ve vektör ikonlar."),
+    ("Alerjen Kalkanı:", "Profilde seçilen kısıtlar 2.256 riskli tarifi otomatik gizler.")
+], size=10.8, color=C_WHITE, bullet_color=C_VIOLET_BRIGHT, spacing=5)
+add_notes(s10, "Kullanıcı arayüzünü Whoop ve Hevy gibi profesyonel spor uygulamalarının yalın estetiğiyle Mat Karbon ve Atletik Volt temasında tasarladık. Sol tarafta günlük kalori dengesi, su takibi ve doğal dil hızlı öğün girişini; sağda ise profil ve alerjen koruma ekranını görüyorsunuz.")
 
 # ==============================================================================
 # SLIDE 11: ARAYÜZ TASARIMI 2/3 — GYMFIT STUDIO & AKILLI İKAME

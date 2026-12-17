@@ -1,6 +1,7 @@
 """
-BLG403 - NEXUS FIT AI | 6 Profesyonel Dark-Violet Gym React UI Mockup Üreticisi
-HTML/CSS/SVG -> Headless Chrome 2x Retina PNG (1440x900)
+NEXUS FIT — 6 Gerçekçi Ticari Ürün Ekranı (Whoop / Hevy Pro Matte Tasarım Sistemi)
+Palet: Saf Mat Karbon (#0B0B0D), Mat Füme Kartlar (#151519), İnce Çizgi (#26262E), Atletik Volt (#C6F135)
+Sıfır emoji, sıfır neon parlama/gradyan, sıfır geliştirici jargonu — %100 satılabilir ürün arayüzü.
 """
 
 import os
@@ -12,360 +13,332 @@ HTML_DIR = os.path.abspath("design/mockups_html")
 os.makedirs(OUT_DIR, exist_ok=True)
 os.makedirs(HTML_DIR, exist_ok=True)
 
-BASE_CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+# Lucide-style 1.8px crisp vector SVG icons
+ICONS = {
+    "home": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+    "dumbbell": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 12h3.5"/><path d="M17.5 12H21"/></svg>',
+    "chef": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+    "bag": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    "pill": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
+    "user": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>',
+    "flame": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+    "droplet": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+    "plus": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    "mic": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>',
+    "shield": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+    "arrow": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+    "swap": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>',
+    "search": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    "check": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    "bell": '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+    "trend": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+    "clock": '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    "x": '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    "sliders": '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
+}
 
+BASE_CSS = """
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   width: 1440px; height: 900px; overflow: hidden;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #090A12;
-  color: #F8FAFC;
-  position: relative;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0B0B0D; color: #F4F4F5;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  display: flex;
 }
-.bg-glow {
-  position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.24), transparent 38%),
-    radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.16), transparent 36%),
-    radial-gradient(circle at 55% 95%, rgba(236, 72, 153, 0.10), transparent 40%);
-}
-.app-shell {
-  position: relative; z-index: 1;
-  display: flex; width: 100%; height: 100%;
-}
-/* Browser top chrome bar */
-.window-frame {
-  position: relative; z-index: 1;
-  width: 100%; height: 100%;
-  display: flex; flex-direction: column;
-}
-.browser-bar {
-  height: 36px; background: #0D0F1A;
-  border-bottom: 1px solid rgba(168, 85, 247, 0.16);
-  display: flex; align-items: center; padding: 0 16px; gap: 14px;
-}
-.dots { display: flex; gap: 7px; }
-.dot { width: 11px; height: 11px; border-radius: 50%; }
-.dot.r { background: #F43F5E; } .dot.y { background: #F59E0B; } .dot.g { background: #10B981; }
-.url-pill {
-  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 8px; padding: 4px 14px; font-size: 11.5px; color: #94A3B8;
-  font-family: 'JetBrains Mono', monospace; flex: 0 0 420px;
-}
-.url-pill span { color: #C4B5FD; }
-.tech-pill {
-  margin-left: auto; font-size: 10.5px; font-weight: 700; color: #C4B5FD;
-  background: rgba(124, 58, 237, 0.18); border: 1px solid rgba(139, 92, 246, 0.35);
-  padding: 3px 10px; border-radius: 999px; letter-spacing: 0.4px;
-}
-.workspace { flex: 1; display: flex; overflow: hidden; }
+.tnum { font-variant-numeric: tabular-nums; }
 
 /* Sidebar */
 .sidebar {
-  width: 248px; background: rgba(14, 16, 28, 0.92);
-  border-right: 1px solid rgba(168, 85, 247, 0.14);
-  padding: 22px 16px; display: flex; flex-direction: column;
+  width: 244px; background: #111114;
+  border-right: 1px solid #24242B;
+  padding: 26px 16px; display: flex; flex-direction: column; flex-shrink: 0;
 }
-.brand {
-  display: flex; align-items: center; gap: 12px; padding: 0 6px 20px 6px;
-  border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 18px;
-}
-.brand-logo {
-  width: 40px; height: 40px; border-radius: 12px;
-  background: linear-gradient(135deg, #7C3AED 0%, #C026D3 100%);
+.brand { display: flex; align-items: center; gap: 11px; padding: 0 8px 26px; }
+.logo-mark {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: #C6F135; color: #0B0B0D;
   display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 19px; color: white;
-  box-shadow: 0 0 22px rgba(124, 58, 237, 0.55);
+  font-weight: 800; font-size: 16px; letter-spacing: -0.5px;
 }
-.brand-name { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; color: #FFF; }
-.brand-sub { font-size: 10px; font-weight: 700; color: #A78BFA; letter-spacing: 1px; }
+.brand-txt { font-size: 15.5px; font-weight: 800; letter-spacing: -0.3px; color: #FAFAFA; }
+.brand-sub { font-size: 11px; color: #71717A; font-weight: 500; }
 
-.nav-label {
-  font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase;
-  letter-spacing: 1.1px; padding: 6px 10px 8px;
+.nav-sec {
+  font-size: 10.5px; font-weight: 600; color: #52525B;
+  text-transform: uppercase; letter-spacing: 0.9px; padding: 10px 10px 7px;
 }
 .nav-item {
   display: flex; align-items: center; gap: 11px;
-  padding: 11px 12px; border-radius: 12px; margin-bottom: 5px;
-  font-size: 13px; font-weight: 600; color: #94A3B8;
-  border: 1px solid transparent;
+  padding: 10px 12px; border-radius: 10px; margin-bottom: 3px;
+  font-size: 13.5px; font-weight: 500; color: #A1A1AA;
 }
 .nav-item.active {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(192, 38, 211, 0.16));
-  color: #FFFFFF; border-color: rgba(168, 85, 247, 0.45);
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.18);
+  background: #1E2313; color: #C6F135; font-weight: 700;
 }
-.nav-icon { width: 20px; text-align: center; font-size: 15px; }
-.nav-dot {
-  margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #A855F7;
-  box-shadow: 0 0 10px #A855F7;
+.nav-item.active svg { stroke: #C6F135; }
+
+.sidebar-footer {
+  margin-top: auto; border-top: 1px solid #24242B; padding-top: 16px;
+  display: flex; align-items: center; gap: 10px; padding-left: 6px;
 }
-.sidebar-card {
-  margin-top: auto; background: linear-gradient(160deg, rgba(124, 58, 237, 0.16), rgba(15, 23, 42, 0.7));
-  border: 1px solid rgba(168, 85, 247, 0.28); border-radius: 14px; padding: 14px;
-}
-.user-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .avatar {
   width: 36px; height: 36px; border-radius: 50%;
-  background: linear-gradient(135deg, #8B5CF6, #EC4899);
-  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
-}
-.u-name { font-size: 13px; font-weight: 700; color: #FFF; }
-.u-goal { font-size: 10.5px; color: #C4B5FD; }
-.sync-pill {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700;
-  color: #34D399; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.3);
-  padding: 4px 8px; border-radius: 8px; width: 100%; justify-content: center;
+  background: #1C1C22; border: 1px solid #2E2E38;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #F4F4F5;
 }
 
-/* Main Content */
+/* Main */
 .main {
-  flex: 1; padding: 22px 28px; display: flex; flex-direction: column; gap: 18px; overflow: hidden;
+  flex: 1; padding: 28px 36px; display: flex; flex-direction: column; gap: 20px; overflow: hidden;
 }
-.topbar {
-  display: flex; align-items: center; justify-content: space-between;
-}
-.page-title { font-size: 23px; font-weight: 800; letter-spacing: -0.4px; }
-.page-title span {
-  background: linear-gradient(90deg, #A855F7, #EC4899);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-.page-sub { font-size: 12.5px; color: #94A3B8; margin-top: 2px; }
-.top-badges { display: flex; gap: 9px; align-items: center; }
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+.title { font-size: 24px; font-weight: 700; letter-spacing: -0.6px; color: #FAFAFA; }
+.subtitle { font-size: 13px; color: #A1A1AA; margin-top: 3px; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
 
-/* Cards & Badges */
-.card {
-  background: rgba(18, 20, 34, 0.88);
-  border: 1px solid rgba(168, 85, 247, 0.16);
-  border-radius: 18px; padding: 18px 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+.seg-control {
+  display: flex; background: #151519; border: 1px solid #26262E;
+  border-radius: 10px; padding: 3px; gap: 2px;
 }
-.card.violet-highlight {
-  background: linear-gradient(145deg, rgba(124, 58, 237, 0.20), rgba(18, 20, 34, 0.94));
-  border-color: rgba(168, 85, 247, 0.42);
-}
-.card-title {
-  font-size: 14px; font-weight: 700; color: #F1F5F9;
-  display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
-}
-.badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
-  letter-spacing: 0.3px;
-}
-.b-violet { background: rgba(124,58,237,0.2); color: #C4B5FD; border: 1px solid rgba(139,92,246,0.4); }
-.b-pink { background: rgba(236,72,153,0.18); color: #F9A8D4; border: 1px solid rgba(236,72,153,0.4); }
-.b-emerald { background: rgba(16,185,129,0.16); color: #34D399; border: 1px solid rgba(16,185,129,0.38); }
-.b-cyan { background: rgba(6,182,212,0.16); color: #67E8F9; border: 1px solid rgba(6,182,212,0.38); }
-.b-amber { background: rgba(245,158,11,0.16); color: #FCD34D; border: 1px solid rgba(245,158,11,0.38); }
-.b-rose { background: rgba(244,63,94,0.16); color: #FDA4AF; border: 1px solid rgba(244,63,94,0.38); }
+.seg { padding: 6px 13px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: #A1A1AA; }
+.seg.on { background: #F4F4F5; color: #0B0B0D; }
 
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: #151519; border: 1px solid #26262E;
+  display: flex; align-items: center; justify-content: center; color: #A1A1AA;
+}
 .btn-primary {
-  background: linear-gradient(135deg, #7C3AED 0%, #A855F7 55%, #C026D3 100%);
-  color: #FFF; font-weight: 700; font-size: 12.5px; border: none;
-  padding: 10px 18px; border-radius: 12px; display: inline-flex; align-items: center; gap: 7px;
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+  background: #C6F135; color: #0B0B0D;
+  padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 7px;
 }
-.btn-ghost {
-  background: rgba(139, 92, 246, 0.12); color: #DDD6FE; font-weight: 600; font-size: 12px;
-  border: 1px solid rgba(139, 92, 246, 0.35); padding: 8px 14px; border-radius: 10px;
+.btn-secondary {
+  background: #1C1C22; color: #F4F4F5; border: 1px solid #2E2E38;
+  padding: 9px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
   display: inline-flex; align-items: center; gap: 6px;
 }
-.grid { display: grid; gap: 16px; }
+
+/* Cards */
+.card {
+  background: #151519; border: 1px solid #26262E;
+  border-radius: 16px; padding: 20px 22px;
+}
+.card-sub {
+  background: #1C1C22; border: 1px solid #2A2A34;
+  border-radius: 12px; padding: 13px 15px;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+}
+.card-label {
+  font-size: 13.5px; font-weight: 600; color: #A1A1AA;
+  display: flex; align-items: center; gap: 7px;
+}
+.card-title { font-size: 15px; font-weight: 700; color: #FAFAFA; letter-spacing: -0.2px; }
+
+/* Pills */
+.pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+}
+.p-volt { background: #1E2313; color: #C6F135; }
+.p-green { background: #11241E; color: #34D399; }
+.p-rose { background: #261519; color: #FB7185; }
+.p-blue { background: #10212B; color: #38BDF8; }
+.p-amber { background: #261E11; color: #FBBF24; }
+.p-muted { background: #1E1E25; color: #A1A1AA; }
+
+.grid { display: grid; gap: 18px; }
 .g-2 { grid-template-columns: 1fr 1fr; }
 .g-3 { grid-template-columns: 1fr 1fr 1fr; }
-.g-4 { grid-template-columns: repeat(4, 1fr); }
-.mono { font-family: 'JetBrains Mono', monospace; }
-.muted { color: #94A3B8; }
-.bar-bg { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.bar-track { height: 7px; border-radius: 999px; background: #27272F; overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 999px; }
-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-th { text-align: left; color: #94A3B8; font-weight: 700; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
-td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #E2E8F0; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; color: #71717A; font-weight: 600; padding: 8px 10px;
+  border-bottom: 1px solid #26262E; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+td { padding: 11px 10px; border-bottom: 1px solid #1E1E24; color: #E4E4E7; }
+tr:last-child td { border-bottom: none; }
+
+.input-box {
+  display: flex; align-items: center; gap: 10px;
+  background: #1C1C22; border: 1.5px solid #2C2C36;
+  border-radius: 12px; padding: 10px 12px 10px 15px;
+}
 """
 
 
-def sidebar_html(active_key):
-    items = [
-        ("dash", "⚡", "Biyometrik Kokpit"),
-        ("gym", "🏋️", "GymFit Studio & 1RM"),
-        ("pantry", "🥘", "Akıllı Mutfak (RAG)"),
-        ("cart", "🛒", "ILP Pazar Sepeti"),
-        ("supp", "💊", "Supplement & Analitik"),
-        ("profile", "🧬", "Profil & Alerjenler"),
+def sidebar(active):
+    nav_top = [
+        ("dash", "home", "Bugün"),
+        ("gym", "dumbbell", "Antrenman"),
+        ("pantry", "chef", "Mutfağım & Tarifler"),
+        ("cart", "bag", "Alışveriş Sepeti"),
+        ("supp", "pill", "Takviyeler"),
     ]
-    nav_html = ""
-    for k, icon, label in items:
-        cls = "nav-item active" if k == active_key else "nav-item"
-        dot = '<span class="nav-dot"></span>' if k == active_key else ""
-        nav_html += f'<div class="{cls}"><span class="nav-icon">{icon}</span>{label}{dot}</div>'
+    top_html = ""
+    for k, ic, lbl in nav_top:
+        cls = "nav-item active" if k == active else "nav-item"
+        top_html += f'<div class="{cls}">{ICONS[ic]} {lbl}</div>'
 
+    p_cls = "nav-item active" if active == "profile" else "nav-item"
     return f"""
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-logo">N</div>
+        <div class="logo-mark">N</div>
         <div>
-          <div class="brand-name">NEXUS FIT AI</div>
-          <div class="brand-sub">ATHLETE OS • v1.0</div>
+          <div class="brand-txt">Nexus Fit</div>
+          <div class="brand-sub">Beslenme &amp; Antrenman</div>
         </div>
       </div>
-      <div class="nav-label">Ana Modüller</div>
-      {nav_html}
-      <div class="sidebar-card">
-        <div class="user-row">
-          <div class="avatar">EK</div>
-          <div>
-            <div class="u-name">Elif Kavak</div>
-            <div class="u-goal">Hipertrofi • 2.485 kcal</div>
-          </div>
+      <div class="nav-sec">Genel Bakış</div>
+      {top_html}
+      <div class="nav-sec" style="margin-top:12px;">Hesap</div>
+      <div class="{p_cls}">{ICONS['user']} Profil &amp; Kısıtlar</div>
+      <div class="sidebar-footer">
+        <div class="avatar">EK</div>
+        <div>
+          <div style="font-size:13px; font-weight:700; color:#FAFAFA;">Elif Kavak</div>
+          <div style="font-size:11.5px; color:#71717A;">Kas Kazanımı • 59,5 kg</div>
         </div>
-        <div class="sync-pill">● Spring Boot API • 42 ms</div>
       </div>
-    </aside>
-    """
+    </aside>"""
 
 
-def wrap_page(route, active_key, main_inner, show_sidebar=True):
-    sb = sidebar_html(active_key) if show_sidebar else ""
-    return f"""<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<style>{BASE_CSS}</style>
-</head>
-<body>
-  <div class="bg-glow"></div>
-  <div class="window-frame">
-    <div class="browser-bar">
-      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
-      <div class="url-pill">https://app.nexusfit.local/<span>{route}</span></div>
-      <div class="tech-pill">React 18 + TypeScript • Java Spring Boot API • SQLite + ChromaDB</div>
-    </div>
-    <div class="workspace">
-      {sb}
-      <main class="main">{main_inner}</main>
-    </div>
-  </div>
-</body>
-</html>"""
+def page(active, inner):
+    return f"""<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><style>{BASE_CSS}</style></head>
+<body>{sidebar(active)}<main class="main">{inner}</main></body></html>"""
 
 
 # ==============================================================================
-# SCREEN 1: ONBOARDING, METABOLIC PROFILING & ALLERGEN SAFETY LAYER
+# SCREEN 1: PROFIL, METABOLIK HEDEF & ALERJEN KALKANI
 # ==============================================================================
-screen_1 = wrap_page("onboarding/profile", "profile", """
+s1 = page("profile", f"""
   <div class="topbar">
     <div>
-      <div class="page-title">Biyometrik Profil & <span>Alerjen Güvenlik Kurulumu</span></div>
-      <div class="page-sub">Mifflin-St Jeor metabolik profilleme, spor geçmişi ve %0 ihlal garantili sağlık kısıtı katmanı</div>
+      <div class="title">Profil ve Beslenme Kısıtları</div>
+      <div class="subtitle">Vücut ölçülerin, hedefin ve kaçınman gereken gıdalar tüm planlarını otomatik şekillendirir.</div>
     </div>
-    <div class="top-badges">
-      <span class="badge b-violet">JWT OAuth2 Güvenli Oturum</span>
-      <span class="badge b-emerald">🛡️ Alerjen Kalkanı Aktif</span>
+    <div class="top-actions">
+      <span class="pill p-green">{ICONS['shield']} Alerjen Koruması Açık</span>
+      <div class="btn-primary">Değişiklikleri Kaydet</div>
     </div>
   </div>
 
-  <div class="grid" style="grid-template-columns: 1.35fr 1fr; flex: 1;">
-    <div class="card" style="display:flex; flex-direction:column; gap:14px;">
-      <div class="card-title">🧬 1. Fizyolojik Parametreler & Fitness Hedefi <span class="badge b-violet">Adım 2 / 3</span></div>
+  <div class="grid" style="grid-template-columns: 1.38fr 1fr; flex: 1;">
+    <div class="card" style="display:flex; flex-direction:column; gap:18px;">
+      <div class="card-title">Kişisel Ölçüler ve Antrenman Ortamı</div>
       <div class="grid g-2" style="gap:12px;">
-        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(168,85,247,0.22); border-radius:12px; padding:11px 14px;">
-          <div style="font-size:10.5px; color:#94A3B8; margin-bottom:4px;">BOY (CM)</div>
-          <div style="font-size:20px; font-weight:800;">168 <span style="font-size:12px; color:#A78BFA;">cm</span></div>
+        <div class="card-sub">
+          <div style="font-size:11.5px; color:#71717A; margin-bottom:5px;">Boy</div>
+          <div class="tnum" style="font-size:21px; font-weight:700;">168 <span style="font-size:13px; color:#71717A; font-weight:500;">cm</span></div>
         </div>
-        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(168,85,247,0.22); border-radius:12px; padding:11px 14px;">
-          <div style="font-size:10.5px; color:#94A3B8; margin-bottom:4px;">VÜCUT AĞIRLIĞI (KG)</div>
-          <div style="font-size:20px; font-weight:800;">59.5 <span style="font-size:12px; color:#A78BFA;">kg</span></div>
+        <div class="card-sub">
+          <div style="font-size:11.5px; color:#71717A; margin-bottom:5px;">Kilo</div>
+          <div class="tnum" style="font-size:21px; font-weight:700;">59,5 <span style="font-size:13px; color:#71717A; font-weight:500;">kg</span></div>
         </div>
-        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(168,85,247,0.22); border-radius:12px; padding:11px 14px;">
-          <div style="font-size:10.5px; color:#94A3B8; margin-bottom:4px;">YAŞ & BİYOLOJİK CİNSİYET</div>
-          <div style="font-size:16px; font-weight:700;">22 Yaş • Kadın</div>
+        <div class="card-sub">
+          <div style="font-size:11.5px; color:#71717A; margin-bottom:5px;">Yaş ve Cinsiyet</div>
+          <div style="font-size:16px; font-weight:600;">22 Yaş • Kadın</div>
         </div>
-        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(168,85,247,0.22); border-radius:12px; padding:11px 14px;">
-          <div style="font-size:10.5px; color:#94A3B8; margin-bottom:4px;">EKİPMAN & ANTRENMAN ORTAMI</div>
-          <div style="font-size:15px; font-weight:700; color:#C4B5FD;">Tam Donanımlı Spor Salonu (4 Gün)</div>
-        </div>
-      </div>
-
-      <div style="font-size:12px; font-weight:700; color:#CBD5E1; margin-top:2px;">Fizyolojik Hedef Seçimi</div>
-      <div class="grid g-3" style="gap:10px;">
-        <div style="background:linear-gradient(135deg, rgba(124,58,237,0.32), rgba(192,38,211,0.18)); border:1.5px solid #A855F7; border-radius:13px; padding:12px;">
-          <div style="font-size:12.5px; font-weight:800; color:#FFF;">💪 Kas Hipertrofisi</div>
-          <div style="font-size:10.5px; color:#DDD6FE; margin-top:4px;">Clean Bulk (+250 kcal)<br>2.0 g/kg Protein</div>
-        </div>
-        <div style="background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.08); border-radius:13px; padding:12px;">
-          <div style="font-size:12.5px; font-weight:700; color:#CBD5E1;">🔥 Yağ Yakımı</div>
-          <div style="font-size:10.5px; color:#94A3B8; margin-top:4px;">Definasyon (-400 kcal)<br>2.2 g/kg Protein</div>
-        </div>
-        <div style="background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.08); border-radius:13px; padding:12px;">
-          <div style="font-size:12.5px; font-weight:700; color:#CBD5E1;">⚡ Kondisyon</div>
-          <div style="font-size:10.5px; color:#94A3B8; margin-top:4px;">Ağırlık Koruma (TDEE)<br>1.6 g/kg Protein</div>
+        <div class="card-sub">
+          <div style="font-size:11.5px; color:#71717A; margin-bottom:5px;">Antrenman Düzeni</div>
+          <div style="font-size:15.5px; font-weight:600; color:#C6F135;">Spor Salonu • Haftada 4 Gün</div>
         </div>
       </div>
 
-      <div style="font-size:12px; font-weight:700; color:#CBD5E1; margin-top:4px;">🛡️ Alerjen Güvenlik Katmanı & Sağlık Kısıtları (Ön Filtreleme)</div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <span class="badge b-rose" style="padding:7px 12px; font-size:11.5px;">✕ Laktoz / Süt Ürünleri (Aktif)</span>
-        <span class="badge b-rose" style="padding:7px 12px; font-size:11.5px;">✕ Yer Fıstığı / Kuruyemiş (Aktif)</span>
-        <span class="badge" style="background:rgba(255,255,255,0.04); color:#94A3B8; border:1px solid rgba(255,255,255,0.1); padding:7px 12px;">+ Gluten</span>
-        <span class="badge" style="background:rgba(255,255,255,0.04); color:#94A3B8; border:1px solid rgba(255,255,255,0.1); padding:7px 12px;">+ Yumurta</span>
-        <span class="badge" style="background:rgba(255,255,255,0.04); color:#94A3B8; border:1px solid rgba(255,255,255,0.1); padding:7px 12px;">+ Susam</span>
-        <span class="badge" style="background:rgba(255,255,255,0.04); color:#94A3B8; border:1px solid rgba(255,255,255,0.1); padding:7px 12px;">+ Deniz Ürünleri</span>
-        <span class="badge" style="background:rgba(255,255,255,0.04); color:#94A3B8; border:1px solid rgba(255,255,255,0.1); padding:7px 12px;">+ Soya</span>
+      <div>
+        <div style="font-size:13px; font-weight:600; color:#A1A1AA; margin-bottom:10px;">Ana Hedefin</div>
+        <div class="grid g-3" style="gap:10px;">
+          <div style="background:#1E2313; border:1.5px solid #C6F135; border-radius:12px; padding:13px;">
+            <div style="font-size:13.5px; font-weight:700; color:#C6F135;">Kas Kazanımı</div>
+            <div style="font-size:11.5px; color:#D4D4D8; margin-top:4px;">Temiz büyüme (+250 kcal)<br>Yüksek protein odaklı</div>
+          </div>
+          <div class="card-sub">
+            <div style="font-size:13.5px; font-weight:600; color:#E4E4E7;">Yağ Yakımı</div>
+            <div style="font-size:11.5px; color:#71717A; margin-top:4px;">Kalori açığı (-400 kcal)<br>Kas koruyucu tempo</div>
+          </div>
+          <div class="card-sub">
+            <div style="font-size:13.5px; font-weight:600; color:#E4E4E7;">Form Koruma</div>
+            <div style="font-size:11.5px; color:#71717A; margin-top:4px;">Dengeli enerji<br>Kondisyon ve zindelik</div>
+          </div>
+        </div>
       </div>
 
-      <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06);">
-        <span style="font-size:11.5px; color:#94A3B8;">🔒 KVKK uyumlu şifreli SQLite yerel depolama</span>
-        <div class="btn-primary">Profili Kaydet & Metabolik Hedefleri Hesapla →</div>
+      <div>
+        <div style="font-size:13px; font-weight:600; color:#A1A1AA; margin-bottom:10px;">Gıda Alerjileri ve Hassasiyetler</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="pill p-rose" style="padding:7px 12px; font-size:12px; border:1px solid #4C1D28;">{ICONS['x']} Laktoz / Süt Ürünleri</span>
+          <span class="pill p-rose" style="padding:7px 12px; font-size:12px; border:1px solid #4C1D28;">{ICONS['x']} Yer Fıstığı &amp; Kuruyemiş</span>
+          <span class="pill p-muted" style="padding:7px 12px; font-size:12px;">+ Gluten</span>
+          <span class="pill p-muted" style="padding:7px 12px; font-size:12px;">+ Yumurta</span>
+          <span class="pill p-muted" style="padding:7px 12px; font-size:12px;">+ Susam</span>
+          <span class="pill p-muted" style="padding:7px 12px; font-size:12px;">+ Deniz Ürünleri</span>
+          <span class="pill p-muted" style="padding:7px 12px; font-size:12px;">+ Soya</span>
+        </div>
+      </div>
+
+      <div style="margin-top:auto; padding-top:14px; border-top:1px solid #24242B; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; color:#71717A;">Haftalık mutfak bütçesi hedefi: <b style="color:#FAFAFA;">550 ₺</b></span>
+        <span style="font-size:12px; color:#34D399; font-weight:600;">Verilerin cihazında güvenle saklanır</span>
       </div>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card violet-highlight">
-        <div class="card-title">📊 Anlık Mifflin-St Jeor Çıktısı <span class="badge b-emerald">%100 Tutarlılık</span></div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
-          <div style="background:rgba(9,10,18,0.65); border-radius:14px; padding:14px; border:1px solid rgba(168,85,247,0.22);">
-            <div style="font-size:11px; color:#94A3B8;">Bazal Metabolizma (BMR)</div>
-            <div style="font-size:26px; font-weight:800; color:#FFF; margin-top:4px;">1.374 <span style="font-size:12px; color:#A78BFA;">kcal</span></div>
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Hesaplanan Günlük Hedeflerin</span>
+          <span class="pill p-volt">Güncel</span>
+        </div>
+        <div class="grid g-2" style="gap:12px; margin-bottom:14px;">
+          <div class="card-sub">
+            <div style="font-size:11.5px; color:#71717A;">Bazal Metabolizma</div>
+            <div class="tnum" style="font-size:24px; font-weight:800; margin-top:4px;">1.374 <span style="font-size:12px; color:#71717A;">kcal</span></div>
           </div>
-          <div style="background:rgba(9,10,18,0.65); border-radius:14px; padding:14px; border:1px solid rgba(168,85,247,0.22);">
-            <div style="font-size:11px; color:#94A3B8;">Günlük Harcama (TDEE)</div>
-            <div style="font-size:26px; font-weight:800; color:#C4B5FD; margin-top:4px;">2.130 <span style="font-size:12px; color:#A78BFA;">kcal</span></div>
+          <div class="card-sub">
+            <div style="font-size:11.5px; color:#71717A;">Günlük Harcama</div>
+            <div class="tnum" style="font-size:24px; font-weight:800; margin-top:4px;">2.130 <span style="font-size:12px; color:#71717A;">kcal</span></div>
           </div>
         </div>
-        <div style="background:rgba(124,58,237,0.18); border:1px solid rgba(168,85,247,0.4); border-radius:14px; padding:14px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-size:11px; color:#DDD6FE;">TEMEL GÜNLÜK HEDEF (CLEAN BULK)</div>
-              <div style="font-size:30px; font-weight:800; color:#FFF;">2.380 <span style="font-size:14px; color:#C4B5FD;">kcal / gün</span></div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:11px; color:#67E8F9; font-weight:700;">Protein: 119 g</div>
-              <div style="font-size:11px; color:#FCD34D; font-weight:700;">Karb: 312 g</div>
-              <div style="font-size:11px; color:#34D399; font-weight:700;">Yağ: 72 g</div>
-            </div>
+        <div style="background:#1E2313; border:1px solid #36401B; border-radius:14px; padding:16px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:11.5px; color:#A3C628; font-weight:600; text-transform:uppercase; letter-spacing:0.6px;">Temel Günlük Kalori</div>
+            <div class="tnum" style="font-size:32px; font-weight:800; color:#FAFAFA; margin-top:2px;">2.380 <span style="font-size:14px; color:#C6F135;">kcal</span></div>
+          </div>
+          <div class="tnum" style="text-align:right; font-size:12.5px; line-height:1.7;">
+            <div><span style="color:#A1A1AA;">Protein</span> <b style="color:#C6F135;">119 g</b></div>
+            <div><span style="color:#A1A1AA;">Karb</span> <b>312 g</b></div>
+            <div><span style="color:#A1A1AA;">Yağ</span> <b style="color:#34D399;">72 g</b></div>
           </div>
         </div>
       </div>
 
-      <div class="card" style="flex:1; display:flex; flex-direction:column; gap:10px;">
-        <div class="card-title">🛡️ Güvenlik Katmanı Etki Özeti <span class="badge b-emerald">%0 Alerjen İhlali</span></div>
-        <div style="font-size:12px; color:#CBD5E1; line-height:1.55;">
-          Seçtiğiniz <b>Laktoz</b> ve <b>Kuruyemiş</b> kısıtları Spring Boot <span class="mono" style="color:#C4B5FD;">AllergenGuardService</span> tarafından ChromaDB vektör araması <i>öncesinde</i> sert filtre (hard-constraint) olarak uygulanır.
+      <div class="card" style="flex:1; display:flex; flex-direction:column; gap:14px;">
+        <div class="card-head" style="margin-bottom:0;">
+          <span class="card-title">Alerjen Koruma Özeti</span>
+          <span class="pill p-green">Sıfır Risk</span>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px;">
-          <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.28); border-radius:12px; padding:12px;">
-            <div style="font-size:11px; color:#6EE7B7;">Güvenli Türk Tarifi</div>
-            <div style="font-size:22px; font-weight:800; color:#34D399;">1.064 <span style="font-size:11px; font-weight:600;">/ 3.320</span></div>
+        <div style="font-size:13px; color:#A1A1AA; line-height:1.58;">
+          <b>Laktoz</b> ve <b>Kuruyemiş</b> içeren tüm yemek tarifleri ve market ürünleri öneri akışından otomatik olarak gizlenir.
+        </div>
+        <div class="grid g-2" style="gap:10px;">
+          <div style="background:#11241E; border:1px solid #1B3D32; border-radius:12px; padding:14px;">
+            <div style="font-size:11.5px; color:#6EE7B7;">Sana Uygun Tarif</div>
+            <div class="tnum" style="font-size:24px; font-weight:800; color:#34D399; margin-top:3px;">1.064</div>
           </div>
-          <div style="background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.28); border-radius:12px; padding:12px;">
-            <div style="font-size:11px; color:#FDA4AF;">Otomatik Engellenen</div>
-            <div style="font-size:22px; font-weight:800; color:#FB7185;">2.256 <span style="font-size:11px; font-weight:600;">tarif</span></div>
+          <div style="background:#261519; border:1px solid #47202A; border-radius:12px; padding:14px;">
+            <div style="font-size:11.5px; color:#FDA4AF;">Otomatik Gizlenen</div>
+            <div class="tnum" style="font-size:24px; font-weight:800; color:#FB7185; margin-top:3px;">2.256</div>
           </div>
         </div>
-        <div style="margin-top:auto; font-size:11px; color:#94A3B8; background:rgba(255,255,255,0.03); padding:10px 12px; border-radius:10px;">
-          💡 <b>Haftalık Bütçe Tavanı:</b> <span style="color:#FFF; font-weight:700;">650 ₺</span> (ILP Sepet Optimizasyonu için varsayılan kısıt)
+        <div style="margin-top:auto; font-size:12px; color:#71717A;">
+          Kısıtlarını dilediğin zaman değiştirebilirsin; tarif ve alışveriş listelerin anında yenilenir.
         </div>
       </div>
     </div>
@@ -374,284 +347,310 @@ screen_1 = wrap_page("onboarding/profile", "profile", """
 
 
 # ==============================================================================
-# SCREEN 2: BIOMETRIC COCKPIT (DASHBOARD, CLOSED-LOOP SYNC & NLP MEAL LOGGING)
+# SCREEN 2: BUGUN (DASHBOARD KOKPIT)
 # ==============================================================================
-screen_2 = wrap_page("dashboard", "dash", """
+s2 = page("dash", f"""
   <div class="topbar">
     <div>
-      <div class="page-title">Biyometrik Kokpit & <span>Kapalı Çevrim Senkronizasyon</span></div>
-      <div class="page-sub">Antrenman harcaması, yorgunluk (RPE) ve beslenme bütçesinin anlık (&lt;300 ms) dinamik dengesi</div>
+      <div class="title">İyi akşamlar, Elif</div>
+      <div class="subtitle">Perşembe, 17 Aralık • Üst Vücut A tamamlandı, günlük beslenme hedefin güncellendi.</div>
     </div>
-    <div class="top-badges">
-      <span class="badge b-violet">⚡ Canlı Senkron: 38 ms</span>
-      <span class="badge b-pink">🔥 Push Day Aktif (+465 kcal)</span>
-      <span class="badge b-cyan">💧 Kreatin +500 ml Aktif</span>
+    <div class="top-actions">
+      <div class="seg-control">
+        <div class="seg on">Bugün</div><div class="seg">Bu Hafta</div><div class="seg">Aylık</div>
+      </div>
+      <div class="icon-btn">{ICONS['bell']}</div>
+      <div class="btn-primary">{ICONS['plus']} Öğün Ekle</div>
     </div>
   </div>
 
-  <!-- Top 4 KPI Row -->
-  <div class="grid" style="grid-template-columns: 1.45fr 1fr 1fr 1.15fr;">
-    <div class="card violet-highlight" style="display:flex; align-items:center; gap:18px;">
-      <svg width="144" height="144" viewBox="0 0 160 160" style="flex-shrink:0;">
-        <defs>
-          <linearGradient id="ringV" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#8B5CF6"/>
-            <stop offset="55%" stop-color="#C026D3"/>
-            <stop offset="100%" stop-color="#EC4899"/>
-          </linearGradient>
-        </defs>
-        <circle cx="80" cy="80" r="64" stroke="rgba(255,255,255,0.08)" stroke-width="13" fill="none"/>
-        <circle cx="80" cy="80" r="64" stroke="url(#ringV)" stroke-width="13" fill="none"
-                stroke-dasharray="402" stroke-dashoffset="124" stroke-linecap="round" transform="rotate(-90 80 80)"/>
-        <text x="80" y="75" text-anchor="middle" fill="#FFF" font-size="25" font-weight="800" font-family="Plus Jakarta Sans">905</text>
-        <text x="80" y="95" text-anchor="middle" fill="#C4B5FD" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans">KALAN KCAL</text>
+  <div class="grid" style="grid-template-columns: 1.55fr 1fr 1fr 1.15fr;">
+    <div class="card" style="display:flex; align-items:center; gap:22px;">
+      <svg width="136" height="136" viewBox="0 0 150 150" style="flex-shrink:0;">
+        <circle cx="75" cy="75" r="60" stroke="#27272F" stroke-width="11" fill="none"/>
+        <circle cx="75" cy="75" r="60" stroke="#C6F135" stroke-width="11" fill="none"
+                stroke-dasharray="377" stroke-dashoffset="118" stroke-linecap="round" transform="rotate(-90 75 75)"/>
+        <text x="75" y="72" text-anchor="middle" fill="#FAFAFA" font-size="25" font-weight="800" font-family="Inter">905</text>
+        <text x="75" y="91" text-anchor="middle" fill="#71717A" font-size="11" font-weight="600" font-family="Inter">kcal kaldı</text>
       </svg>
-      <div style="display:flex; flex-direction:column; gap:8px; flex:1;">
-        <span class="badge b-violet" style="width:fit-content;">Kapalı Çevrim Bütçe</span>
-        <div style="font-size:12px; color:#CBD5E1; display:flex; justify-content:space-between;"><span>Temel Hedef:</span><b>2.380 kcal</b></div>
-        <div style="font-size:12px; color:#F9A8D4; display:flex; justify-content:space-between;"><span>Antrenman Eforu:</span><b>+465 kcal</b></div>
-        <div style="font-size:12px; color:#34D399; display:flex; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.08); padding-top:6px;"><span>Toplam Kota:</span><b>2.845 kcal</b></div>
-        <div style="font-size:12px; color:#94A3B8; display:flex; justify-content:space-between;"><span>Tüketilen:</span><b style="color:#FFF;">1.940 kcal</b></div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:11.5px; font-weight:600; color:#71717A; text-transform:uppercase; letter-spacing:0.6px;">Günlük Kalori Dengesi</div>
+        <div class="tnum" style="display:flex; justify-content:space-between; font-size:13px;"><span style="color:#A1A1AA;">Temel Hedef</span><b>2.380 kcal</b></div>
+        <div class="tnum" style="display:flex; justify-content:space-between; font-size:13px;"><span style="color:#FB7185;">Antrenman Eforu</span><b style="color:#FB7185;">+465 kcal</b></div>
+        <div class="tnum" style="display:flex; justify-content:space-between; font-size:13px; border-top:1px solid #26262E; padding-top:7px;"><span style="color:#A1A1AA;">Toplam Kota</span><b>2.845 kcal</b></div>
+        <div class="tnum" style="display:flex; justify-content:space-between; font-size:13px;"><span style="color:#A1A1AA;">Alınan</span><b>1.940 kcal</b></div>
       </div>
     </div>
 
     <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-      <div class="card-title" style="margin-bottom:4px;">🔥 Spor Eforu <span class="badge b-pink">RPE 8/10</span></div>
+      <div class="card-head" style="margin-bottom:4px;">
+        <span class="card-label">{ICONS['flame']} Antrenman</span>
+        <span class="pill p-rose">Zorluk 8/10</span>
+      </div>
       <div>
-        <div style="font-size:32px; font-weight:800; color:#F472B6;">+465 <span style="font-size:13px; color:#94A3B8;">kcal</span></div>
-        <div style="font-size:11.5px; color:#94A3B8; margin-top:4px;">55 dk Göğüs/Omuz/Triceps • 6.0 MET</div>
+        <div class="tnum" style="font-size:30px; font-weight:800; letter-spacing:-0.8px;">+465 <span style="font-size:14px; font-weight:600; color:#71717A;">kcal</span></div>
+        <div style="font-size:12.5px; color:#A1A1AA; margin-top:4px;">Üst Vücut A • 55 dakika</div>
       </div>
-      <div style="background:rgba(236,72,153,0.12); border:1px solid rgba(236,72,153,0.3); border-radius:10px; padding:8px 10px; font-size:11px; color:#F9A8D4;">
-        ⚡ Protein hedefi kas toparlanması için <b>+16 g</b> artırıldı (135 g)
+      <div style="background:#261519; color:#FDA4AF; border-radius:10px; padding:9px 11px; font-size:11.8px; font-weight:600;">
+        Toparlanma için protein hedefin +16 g artırıldı.
       </div>
     </div>
 
     <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-      <div class="card-title" style="margin-bottom:4px;">💧 Hidrasyon <span class="badge b-cyan">%79</span></div>
+      <div class="card-head" style="margin-bottom:4px;">
+        <span class="card-label">{ICONS['droplet']} Su Takibi</span>
+        <span class="pill p-blue">%79</span>
+      </div>
       <div>
-        <div style="font-size:30px; font-weight:800; color:#67E8F9;">2.750 <span style="font-size:13px; color:#94A3B8;">/ 3.500 ml</span></div>
-        <div class="bar-bg" style="margin-top:8px;"><div class="bar-fill" style="width:79%; background:linear-gradient(90deg, #06B6D4, #8B5CF6);"></div></div>
+        <div class="tnum" style="font-size:28px; font-weight:800; letter-spacing:-0.8px;">2,75 <span style="font-size:14px; font-weight:600; color:#71717A;">/ 3,50 L</span></div>
+        <div class="bar-track" style="margin-top:10px;"><div class="bar-fill" style="width:79%; background:#38BDF8;"></div></div>
       </div>
-      <div style="background:rgba(6,182,212,0.12); border:1px solid rgba(6,182,212,0.28); border-radius:10px; padding:8px 10px; font-size:11px; color:#67E8F9;">
-        💊 Kreatin 5g kaydı → <b>+500 ml</b> eklendi
+      <div style="display:flex; align-items:center; justify-content:space-between; background:#10212B; color:#38BDF8; border-radius:10px; padding:8px 11px; font-size:11.5px; font-weight:600;">
+        <span>Kreatin (+500 ml) dahil</span>
+        <span style="font-weight:800;">+250 ml</span>
       </div>
     </div>
 
     <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-      <div class="card-title" style="margin-bottom:6px;">🥩 Canlı Makrolar</div>
-      <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="card-head" style="margin-bottom:6px;"><span class="card-label">Makro Hedefleri</span></div>
+      <div style="display:flex; flex-direction:column; gap:11px;">
         <div>
-          <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:4px;"><span>Protein</span><b style="color:#C4B5FD;">114 / 135 g</b></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:84%; background:linear-gradient(90deg,#7C3AED,#C026D3);"></div></div>
+          <div class="tnum" style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:5px;"><span style="color:#A1A1AA;">Protein</span><b>114 / 135 g</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:84%; background:#C6F135;"></div></div>
         </div>
         <div>
-          <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:4px;"><span>Karbonhidrat</span><b style="color:#FCD34D;">228 / 345 g</b></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:66%; background:#F59E0B;"></div></div>
+          <div class="tnum" style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:5px;"><span style="color:#A1A1AA;">Karbonhidrat</span><b>228 / 345 g</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:66%; background:#FB7185;"></div></div>
         </div>
         <div>
-          <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:4px;"><span>Sağlıklı Yağ</span><b style="color:#34D399;">58 / 76 g</b></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:76%; background:#10B981;"></div></div>
+          <div class="tnum" style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:5px;"><span style="color:#A1A1AA;">Yağ</span><b>58 / 76 g</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:76%; background:#34D399;"></div></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Bottom Split: NLP Meal Entry + Today's Logs -->
-  <div class="grid" style="grid-template-columns: 1.3fr 1fr; flex: 1;">
-    <div class="card" style="display:flex; flex-direction:column; gap:14px;">
-      <div class="card-title">🎙️ Doğal Dil ile Hızlı Öğün Kaydı (Spring AI NER Katmanı) <span class="badge b-violet">Macro-F1: 0.89 • MAE: 31 kcal</span></div>
-      <div style="display:flex; gap:10px;">
-        <div style="flex:1; background:#0B0C16; border:1.5px solid rgba(168,85,247,0.5); border-radius:12px; padding:12px 14px; font-size:13px; color:#FFF;">
-          "Akşam 180g ızgara tavuk göğsü, 1 tabak bulgur pilavı ve 1 ölçek whey protein içtim"
+  <div class="grid" style="grid-template-columns: 1.32fr 1fr; flex: 1;">
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Hızlı Öğün Ekle</span>
+          <span style="font-size:12px; color:#71717A;">Ne yediğini günlük dilde yaz, değerleri otomatik hesaplansın</span>
         </div>
-        <div class="btn-primary">⚡ Çözümle & Kaydet</div>
-      </div>
-
-      <div style="background:rgba(124,58,237,0.1); border:1px solid rgba(139,92,246,0.28); border-radius:14px; padding:14px;">
-        <div style="font-size:11px; font-weight:700; color:#C4B5FD; margin-bottom:10px; display:flex; justify-content:space-between;">
-          <span>NLP VARLIK AYRIŞTIRMA SONUCU (OTOMATİK DOĞRULANDI)</span>
-          <span class="mono" style="color:#34D399;">POST /api/v1/meals/nlp → 201 Created</span>
+        <div class="input-box">
+          <span style="color:#71717A; display:flex;">{ICONS['mic']}</span>
+          <div style="flex:1; font-size:13.5px; font-weight:500;">180g ızgara tavuk göğsü, 1 tabak bulgur pilavı ve 1 ölçek whey</div>
+          <div class="btn-primary" style="padding:8px 14px; font-size:12.5px;">Kaydet</div>
         </div>
-        <div class="grid g-3" style="gap:10px;">
-          <div style="background:rgba(9,10,18,0.75); border:1px solid rgba(255,255,255,0.08); border-radius:11px; padding:10px;">
-            <div style="font-size:12px; font-weight:700;">🍗 Izgara Tavuk Göğsü</div>
-            <div style="font-size:10.5px; color:#94A3B8; margin-top:2px;">Miktar: 180 g</div>
-            <div style="font-size:11.5px; color:#C4B5FD; font-weight:700; margin-top:5px;">297 kcal • 55.8g P</div>
+        <div class="grid g-3" style="gap:10px; margin-top:12px;">
+          <div class="card-sub">
+            <div style="font-size:12.5px; font-weight:700;">Izgara Tavuk Göğsü</div>
+            <div style="font-size:11.5px; color:#71717A; margin-top:2px;">180 g • 297 kcal</div>
+            <div style="font-size:11.5px; color:#C6F135; font-weight:700; margin-top:5px;">55,8 g protein</div>
           </div>
-          <div style="background:rgba(9,10,18,0.75); border:1px solid rgba(255,255,255,0.08); border-radius:11px; padding:10px;">
-            <div style="font-size:12px; font-weight:700;">🌾 Bulgur Pilavı</div>
-            <div style="font-size:10.5px; color:#94A3B8; margin-top:2px;">Miktar: 1 tabak (200 g)</div>
-            <div style="font-size:11.5px; color:#FCD34D; font-weight:700; margin-top:5px;">240 kcal • 7.2g P</div>
+          <div class="card-sub">
+            <div style="font-size:12.5px; font-weight:700;">Bulgur Pilavı</div>
+            <div style="font-size:11.5px; color:#71717A; margin-top:2px;">1 tabak • 240 kcal</div>
+            <div style="font-size:11.5px; color:#A1A1AA; font-weight:600; margin-top:5px;">7,2 g protein</div>
           </div>
-          <div style="background:rgba(9,10,18,0.75); border:1px solid rgba(168,85,247,0.35); border-radius:11px; padding:10px;">
-            <div style="font-size:12px; font-weight:700;">🥤 Whey Protein İzole</div>
-            <div style="font-size:10.5px; color:#A78BFA; margin-top:2px;">Supplement • 1 ölçek</div>
-            <div style="font-size:11.5px; color:#34D399; font-weight:700; margin-top:5px;">118 kcal • 25.0g P</div>
+          <div class="card-sub">
+            <div style="font-size:12.5px; font-weight:700;">Whey İzole</div>
+            <div style="font-size:11.5px; color:#71717A; margin-top:2px;">1 ölçek • 118 kcal</div>
+            <div style="font-size:11.5px; color:#34D399; font-weight:700; margin-top:5px;">25,0 g protein</div>
           </div>
         </div>
       </div>
 
-      <div style="margin-top:auto; display:flex; align-items:center; justify-content:space-between; background:rgba(16,185,129,0.09); border:1px solid rgba(16,185,129,0.28); border-radius:12px; padding:11px 14px;">
-        <div style="font-size:12px; color:#A7F3D0;"><b>Akşam İçin Akıllı Kiler Önerisi:</b> Kalan 905 kcal &amp; 21g protein hedefine uygun <b>3 sıfır israf tarif</b> hazır.</div>
-        <div class="btn-ghost">Tarifleri Gör →</div>
+      <div class="card" style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:18px;">
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="pill p-green">{ICONS['shield']} Laktozsuz &amp; Fıstıksız</span>
+            <span class="pill p-volt">Dolabındakilerle %88 uyumlu</span>
+          </div>
+          <div style="font-size:16.5px; font-weight:700; letter-spacing:-0.3px;">Akşam Önerisi: Tavuklu Sebzeli Sote</div>
+          <div style="font-size:12.5px; color:#A1A1AA;">25 dk hazırlık • 540 kcal • 44 g protein • Kalan makrona tam uyuyor, sadece 1 eksik malzeme.</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0;">
+          <div class="btn-primary">Tarife Git {ICONS['arrow']}</div>
+          <span style="font-size:11.5px; color:#34D399; font-weight:600;">Bu hafta sepette 148 ₺ tasarruf</span>
+        </div>
       </div>
     </div>
 
     <div class="card" style="display:flex; flex-direction:column;">
-      <div class="card-title">📋 Bugünün Kayıt Akışı (SQLite) <span class="badge b-emerald">Senkronize</span></div>
-      <table>
-        <thead><tr><th>Saat</th><th>Kayıt / Aktivite</th><th>Etki</th></tr></thead>
-        <tbody>
-          <tr><td class="mono muted">08:30</td><td><b>Yulaf + 3 Yumurta + Muz</b><br><span style="font-size:10.5px; color:#64748B;">NLP Öğün Kaydı</span></td><td><span class="badge b-violet">540 kcal • 32g P</span></td></tr>
-          <tr><td class="mono muted">13:15</td><td><b>Zeytinyağlı Mercimek + Pilav</b><br><span style="font-size:10.5px; color:#64748B;">RAG Kiler Tarifi</span></td><td><span class="badge b-violet">620 kcal • 24g P</span></td></tr>
-          <tr><td class="mono muted">17:45</td><td><b>Push Day (Göğüs/Omuz)</b><br><span style="font-size:10.5px; color:#F472B6;">Yeni 1RM Rekoru! (67.5 kg)</span></td><td><span class="badge b-pink">+465 kcal Kota</span></td></tr>
-          <tr><td class="mono muted">18:50</td><td><b>Kreatin 5g + Whey 1 Ölçek</b><br><span style="font-size:10.5px; color:#67E8F9;">Su hedefi +500 ml arttı</span></td><td><span class="badge b-cyan">+25g P • +500ml</span></td></tr>
-          <tr><td class="mono muted">20:10</td><td><b>Izgara Tavuk + Bulgur</b><br><span style="font-size:10.5px; color:#64748B;">NLP Öğün Kaydı</span></td><td><span class="badge b-violet">655 kcal • 63g P</span></td></tr>
-        </tbody>
-      </table>
+      <div class="card-head">
+        <span class="card-title">Bugünün Günlüğü</span>
+        <span style="font-size:12px; font-weight:600; color:#C6F135;">Tümünü Gör</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+        <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #24242B;">
+          <div><div style="font-size:13.5px; font-weight:600;">Yulaf, 3 Yumurta ve Muz</div><div style="font-size:12px; color:#71717A;">Kahvaltı • 08:30</div></div>
+          <div class="tnum" style="text-align:right;"><div style="font-weight:700;">540 kcal</div><div style="font-size:11.5px; color:#A1A1AA;">32 g protein</div></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #24242B;">
+          <div><div style="font-size:13.5px; font-weight:600;">Mercimek Çorbası &amp; Pirinç Pilavı</div><div style="font-size:12px; color:#71717A;">Öğle Yemeği • 13:15 • Ev tarifi</div></div>
+          <div class="tnum" style="text-align:right;"><div style="font-weight:700;">620 kcal</div><div style="font-size:11.5px; color:#A1A1AA;">24 g protein</div></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #24242B;">
+          <div><div style="font-size:13.5px; font-weight:600; color:#FB7185;">Üst Vücut A Antrenmanı</div><div style="font-size:12px; color:#71717A;">17:45 • Yeni Bench Press 1RM: 68,3 kg</div></div>
+          <div class="tnum" style="text-align:right;"><div style="font-weight:700; color:#FB7185;">+465 kcal</div><div style="font-size:11.5px; color:#A1A1AA;">14.820 kg hacim</div></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #24242B;">
+          <div><div style="font-size:13.5px; font-weight:600;">Kreatin (5 g) + Whey İzole</div><div style="font-size:12px; color:#71717A;">Takviye • 18:50 • Su hedefi +500 ml</div></div>
+          <div class="tnum" style="text-align:right;"><div style="font-weight:700;">118 kcal</div><div style="font-size:11.5px; color:#34D399;">+25 g protein</div></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:11px 0 0;">
+          <div><div style="font-size:13.5px; font-weight:600;">Izgara Tavuk &amp; Bulgur Pilavı</div><div style="font-size:12px; color:#71717A;">Akşam • 20:10</div></div>
+          <div class="tnum" style="text-align:right;"><div style="font-weight:700;">537 kcal</div><div style="font-size:11.5px; color:#A1A1AA;">63 g protein</div></div>
+        </div>
+      </div>
     </div>
   </div>
 """)
 
 
 # ==============================================================================
-# SCREEN 3: GYMFIT STUDIO — SPLIT, BRZYCKI 1RM & SMART EXERCISE SUBSTITUTION
+# SCREEN 3: ANTRENMAN, 1RM GELISIMI & ALET DOLU ALTERNATIF
 # ==============================================================================
-screen_3 = wrap_page("gymfit/studio", "gym", """
+s3 = page("gym", f"""
   <div class="topbar">
     <div>
-      <div class="page-title">GymFit Studio: <span>Progresif Aşırı Yükleme & 1RM</span></div>
-      <div class="page-sub">Brzycki 1RM güç analitiği, haftalık kas hacmi ve ekipman dolu olduğunda tek tıkla Akıllı Egzersiz İkamesi</div>
+      <div class="title">Üst Vücut A — Kuvvet &amp; Hipertrofi</div>
+      <div class="subtitle">4 Günlük Üst/Alt Program • Haftalık toplam hacmin geçen haftaya göre %6,4 arttı.</div>
     </div>
-    <div class="top-badges">
-      <span class="badge b-violet">4 Gün Upper/Lower Split</span>
-      <span class="badge b-pink">876 Egzersiz • MET Eşli</span>
-      <div class="btn-primary" style="padding:8px 14px;">🔥 Antrenmanı Bitir (+465 kcal)</div>
+    <div class="top-actions">
+      <div class="btn-secondary">{ICONS['sliders']} Programı Düzenle</div>
+      <div class="btn-primary">{ICONS['check']} Antrenmanı Bitir (+465 kcal)</div>
     </div>
   </div>
 
-  <div class="grid" style="grid-template-columns: 1.45fr 1fr; flex: 1;">
-    <!-- Left: Workout Logger + 1RM Chart -->
-    <div style="display:flex; flex-direction:column; gap:16px;">
+  <div class="grid" style="grid-template-columns: 1.48fr 1fr; flex: 1;">
+    <div style="display:flex; flex-direction:column; gap:18px;">
       <div class="card">
-        <div class="card-title">🏋️ Bugünkü Program: Üst Vücut A (Hipertrofi) <span class="badge b-emerald">Haftalık Hacim: 14.820 kg (+6.4%)</span></div>
-        <table>
-          <thead><tr><th>Egzersiz</th><th>Set × Tekrar</th><th>Ağırlık</th><th>Brzycki 1RM</th><th>İşlem</th></tr></thead>
+        <div class="card-head">
+          <span class="card-title">Bugünkü Hareketler</span>
+          <span class="pill p-green">{ICONS['trend']} Haftalık Hacim: 14.820 kg</span>
+        </div>
+        <table class="tnum">
+          <thead><tr><th>Hareket</th><th>Set × Tekrar</th><th>Ağırlık</th><th>Tahmini 1RM</th><th>Durum</th></tr></thead>
           <tbody>
-            <tr style="background:rgba(124,58,237,0.1);">
-              <td><b>Barbell Bench Press</b><br><span style="font-size:10.5px; color:#A78BFA;">Göğüs • Compound • Barbell</span></td>
-              <td class="mono">4 × 8</td>
-              <td class="mono"><b>55 kg</b></td>
-              <td><span class="badge b-violet mono">68.3 kg ▲</span></td>
-              <td><span class="badge b-amber" style="cursor:pointer;">⇄ Alet Dolu (İkame)</span></td>
+            <tr style="background:#1B1D16;">
+              <td><b>Barbell Bench Press</b><br><span style="font-size:11.5px; color:#A1A1AA;">Göğüs • Barbell</span></td>
+              <td>4 × 8</td>
+              <td><b>55 kg</b></td>
+              <td><span class="pill p-volt">68,3 kg</span></td>
+              <td><span class="pill p-amber">{ICONS['swap']} Alet Dolu</span></td>
             </tr>
             <tr>
-              <td><b>Incline Dumbbell Press</b><br><span style="font-size:10.5px; color:#94A3B8;">Üst Göğüs • Compound • Dumbbell</span></td>
-              <td class="mono">3 × 10</td>
-              <td class="mono"><b>20 kg ×2</b></td>
-              <td><span class="badge b-emerald mono">53.3 kg ▲</span></td>
-              <td><span class="badge b-emerald">✓ Tamamlandı</span></td>
+              <td><b>Incline Dumbbell Press</b><br><span style="font-size:11.5px; color:#71717A;">Üst Göğüs • Dambıl</span></td>
+              <td>3 × 10</td>
+              <td><b>20 kg × 2</b></td>
+              <td><span class="pill p-green">53,3 kg</span></td>
+              <td><span class="pill p-green">{ICONS['check']} Tamam</span></td>
             </tr>
             <tr>
-              <td><b>Lat Pulldown (Geniş Tutuş)</b><br><span style="font-size:10.5px; color:#94A3B8;">Sırt • Compound • Cable</span></td>
-              <td class="mono">4 × 10</td>
-              <td class="mono"><b>45 kg</b></td>
-              <td><span class="badge b-emerald mono">60.0 kg</span></td>
-              <td><span class="badge b-emerald">✓ Tamamlandı</span></td>
+              <td><b>Lat Pulldown (Geniş Tutuş)</b><br><span style="font-size:11.5px; color:#71717A;">Sırt • Kablo</span></td>
+              <td>4 × 10</td>
+              <td><b>45 kg</b></td>
+              <td><span class="pill p-muted">60,0 kg</span></td>
+              <td><span class="pill p-green">{ICONS['check']} Tamam</span></td>
             </tr>
             <tr>
-              <td><b>Overhead Dumbbell Press</b><br><span style="font-size:10.5px; color:#94A3B8;">Omuz • Compound • Dumbbell</span></td>
-              <td class="mono">3 × 10</td>
-              <td class="mono"><b>14 kg ×2</b></td>
-              <td><span class="badge b-violet mono">37.3 kg</span></td>
-              <td><span class="badge b-cyan">Devam Ediyor</span></td>
+              <td><b>Overhead Dumbbell Press</b><br><span style="font-size:11.5px; color:#71717A;">Omuz • Dambıl</span></td>
+              <td>3 × 10</td>
+              <td><b>14 kg × 2</b></td>
+              <td><span class="pill p-muted">37,3 kg</span></td>
+              <td><span class="pill p-blue">Aktif Set</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <!-- Brzycki 1RM Chart Card -->
       <div class="card" style="flex:1; display:flex; flex-direction:column;">
-        <div class="card-title">📈 Brzycki 1RM Kuvvet Gelişim Eğrisi (Barbell Bench Press) <span class="badge b-pink">Progresif Artış: +2.5 kg Önerisi</span></div>
+        <div class="card-head">
+          <span class="card-title">Bench Press 1RM Kuvvet Gelişimi (Son 6 Hafta)</span>
+          <span class="pill p-volt">Gelecek hafta +2,5 kg önerisi</span>
+        </div>
         <div style="display:flex; align-items:center; gap:20px; flex:1;">
-          <svg width="520" height="175" viewBox="0 0 520 175" style="flex:1;">
+          <svg width="510" height="180" viewBox="0 0 510 180" style="flex:1;">
             <defs>
-              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.45"/>
-                <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.0"/>
+              <linearGradient id="voltFade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C6F135" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#C6F135" stop-opacity="0.0"/>
               </linearGradient>
             </defs>
-            <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
-              <line x1="40" y1="25" x2="500" y2="25"/>
-              <line x1="40" y1="65" x2="500" y2="65"/>
-              <line x1="40" y1="105" x2="500" y2="105"/>
-              <line x1="40" y1="145" x2="500" y2="145"/>
+            <g stroke="#24242C" stroke-width="1">
+              <line x1="40" y1="24" x2="490" y2="24"/><line x1="40" y1="64" x2="490" y2="64"/>
+              <line x1="40" y1="104" x2="490" y2="104"/><line x1="40" y1="144" x2="490" y2="144"/>
             </g>
-            <g fill="#64748B" font-size="10" font-family="JetBrains Mono">
-              <text x="6" y="28">70kg</text><text x="6" y="68">65kg</text><text x="6" y="108">60kg</text><text x="6" y="148">55kg</text>
-              <text x="50" y="164">Hft 1</text><text x="135" y="164">Hft 2</text><text x="220" y="164">Hft 3</text>
-              <text x="305" y="164">Hft 4</text><text x="390" y="164">Hft 5</text><text x="468" y="164">Hft 6</text>
+            <g fill="#71717A" font-size="10.5" font-family="Inter">
+              <text x="4" y="28">70 kg</text><text x="4" y="68">65 kg</text><text x="4" y="108">60 kg</text><text x="4" y="148">55 kg</text>
+              <text x="58" y="166">Hft 1</text><text x="140" y="166">Hft 2</text><text x="222" y="166">Hft 3</text>
+              <text x="304" y="166">Hft 4</text><text x="386" y="166">Hft 5</text><text x="462" y="166" fill="#FAFAFA" font-weight="700">Bugün</text>
             </g>
-            <path d="M 60,132 L 145,118 L 230,104 L 315,82 L 400,64 L 480,38 L 480,145 L 60,145 Z" fill="url(#areaGrad)"/>
-            <polyline fill="none" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
-                      points="60,132 145,118 230,104 315,82 400,64 480,38"/>
-            <g fill="#EC4899" stroke="#FFF" stroke-width="2">
-              <circle cx="60" cy="132" r="5"/><circle cx="145" cy="118" r="5"/><circle cx="230" cy="104" r="5"/>
-              <circle cx="315" cy="82" r="5"/><circle cx="400" cy="64" r="5"/><circle cx="480" cy="38" r="6.5"/>
+            <path d="M 66,132 L 148,118 L 230,104 L 312,82 L 394,64 L 474,38 L 474,144 L 66,144 Z" fill="url(#voltFade)"/>
+            <polyline fill="none" stroke="#C6F135" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                      points="66,132 148,118 230,104 312,82 394,64 474,38"/>
+            <g fill="#0B0B0D" stroke="#C6F135" stroke-width="2.5">
+              <circle cx="66" cy="132" r="4.5"/><circle cx="148" cy="118" r="4.5"/><circle cx="230" cy="104" r="4.5"/>
+              <circle cx="312" cy="82" r="4.5"/><circle cx="394" cy="64" r="4.5"/><circle cx="474" cy="38" r="5.5" fill="#C6F135"/>
             </g>
-            <rect x="405" y="10" width="94" height="22" rx="6" fill="#7C3AED"/>
-            <text x="452" y="25" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="700" font-family="JetBrains Mono">68.3 kg 1RM</text>
+            <rect x="404" y="9" width="84" height="22" rx="6" fill="#1E2313" stroke="#36401B"/>
+            <text x="446" y="24" text-anchor="middle" fill="#C6F135" font-size="11" font-weight="700" font-family="Inter">68,3 kg</text>
           </svg>
-          <div style="width:175px; background:rgba(124,58,237,0.12); border:1px solid rgba(168,85,247,0.3); border-radius:14px; padding:12px;">
-            <div style="font-size:10px; color:#C4B5FD; font-weight:700;">BRZYCKI FORMÜLÜ</div>
-            <div class="mono" style="font-size:11px; color:#FFF; margin:6px 0; background:rgba(0,0,0,0.35); padding:6px 8px; border-radius:7px;">1RM = W / (1.0278 - 0.0278·R)</div>
-            <div style="font-size:11px; color:#94A3B8; line-height:1.45;">Son 2 haftada <b>RPE ≤ 8</b> ile hedef tekrar tamamlandı → Gelecek hafta <b>57.5 kg</b> öneriliyor.</div>
+          <div class="card-sub" style="width:180px;">
+            <div style="font-size:11px; color:#71717A; font-weight:600; text-transform:uppercase;">Kuvvet Özeti</div>
+            <div class="tnum" style="font-size:22px; font-weight:800; color:#C6F135; margin:6px 0;">+9,8 kg</div>
+            <div style="font-size:11.5px; color:#A1A1AA; line-height:1.5;">Son 2 haftada hedef tekrarları zorlanmadan tamamladın. Bir sonraki antrenmanda <b>57,5 kg</b> deneyebilirsin.</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Right: Smart Exercise Substitution Panel -->
-    <div class="card violet-highlight" style="display:flex; flex-direction:column; gap:14px;">
-      <div class="card-title">⇄ Akıllı Egzersiz İkame Motoru <span class="badge b-amber">Alet Dolu Modu</span></div>
-      <div style="background:rgba(9,10,18,0.65); border:1px solid rgba(245,158,11,0.35); border-radius:12px; padding:12px;">
-        <div style="font-size:10.5px; color:#FCD34D; font-weight:700;">DEĞİŞTİRİLECEK HAREKET</div>
-        <div style="font-size:15px; font-weight:800; color:#FFF; margin-top:3px;">Barbell Bench Press</div>
-        <div style="font-size:11px; color:#94A3B8; margin-top:2px;">Ana Kas: <b style="color:#DDD6FE;">chest</b> • Yardımcı: triceps, shoulders • Mekanik: compound</div>
+    <!-- Right: Smart Substitution Panel -->
+    <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card-head" style="margin-bottom:0;">
+        <span class="card-title">Alet Dolu mu? Hemen Değiştir</span>
+        <span class="pill p-amber">Alternatifler</span>
+      </div>
+      <div style="background:#1C1C22; border:1px solid #3F3319; border-radius:12px; padding:13px 14px;">
+        <div style="font-size:11px; color:#FBBF24; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Değiştirilen Hareket</div>
+        <div style="font-size:15.5px; font-weight:700; margin-top:3px;">Barbell Bench Press</div>
+        <div style="font-size:12px; color:#A1A1AA; margin-top:2px;">Hedef Kas: Göğüs • Yardımcı: Arka Kol, Ön Omuz</div>
       </div>
 
-      <div style="font-size:11.5px; font-weight:700; color:#C4B5FD;">Biyomekanik Eşdeğer Alternatifler (Ekipman: Dambıl / Kablo / Makine)</div>
+      <div style="font-size:12px; font-weight:600; color:#A1A1AA;">Aynı kas grubunu çalıştıran en yakın seçenekler</div>
 
-      <div style="background:rgba(16,185,129,0.1); border:1.5px solid rgba(16,185,129,0.45); border-radius:14px; padding:13px;">
+      <div style="background:#1E2313; border:1.5px solid #C6F135; border-radius:14px; padding:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <b style="font-size:14px; color:#FFF;">1. Flat Dumbbell Bench Press</b>
-          <span class="badge b-emerald">%96 Kas Uyumu</span>
+          <b style="font-size:14.5px;">Flat Dumbbell Bench Press</b>
+          <span class="pill p-volt">%96 Uyum</span>
         </div>
-        <div style="font-size:11px; color:#A7F3D0; margin:5px 0 9px;">Ekipman: <b>Dumbbell</b> • Force: Push • Önerilen Yük: <b>22.5 kg × 2</b></div>
-        <div class="btn-primary" style="padding:6px 12px; font-size:11.5px;">✓ Bu Hareketle Değiştir</div>
+        <div style="font-size:12px; color:#D4D4D8; margin:5px 0 11px;">Ekipman: Dambıl • Önerilen ağırlık: <b>22,5 kg × 2</b></div>
+        <div class="btn-primary" style="padding:7px 13px; font-size:12px;">{ICONS['swap']} Bu Hareketle Değiştir</div>
       </div>
 
-      <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(168,85,247,0.22); border-radius:14px; padding:13px;">
+      <div class="card-sub">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <b style="font-size:13.5px; color:#FFF;">2. Machine Chest Press</b>
-          <span class="badge b-violet">%92 Kas Uyumu</span>
+          <b style="font-size:14px;">Machine Chest Press</b>
+          <span class="pill p-green">%92 Uyum</span>
         </div>
-        <div style="font-size:11px; color:#94A3B8; margin:5px 0 8px;">Ekipman: <b>Machine</b> • Düşük eklem yükü • Önerilen: <b>50 kg</b></div>
-        <div class="btn-ghost" style="padding:5px 11px; font-size:11px;">Seç</div>
+        <div style="font-size:12px; color:#A1A1AA; margin:5px 0 9px;">Ekipman: Makine • Kontrollü eklem yükü • 50 kg</div>
+        <div class="btn-secondary" style="padding:6px 12px; font-size:11.5px;">Seç</div>
       </div>
 
-      <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(168,85,247,0.22); border-radius:14px; padding:13px;">
+      <div class="card-sub">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <b style="font-size:13.5px; color:#FFF;">3. Weighted Push-Up (Ev/Ekipmansız)</b>
-          <span class="badge b-cyan">%87 Kas Uyumu</span>
+          <b style="font-size:14px;">Ağırlıklı Şınav (Ev / Ekipmansız)</b>
+          <span class="pill p-blue">%87 Uyum</span>
         </div>
-        <div style="font-size:11px; color:#94A3B8; margin:5px 0 8px;">Ekipman: <b>Body Only</b> • Evde sıfır ekipman ikamesi</div>
-        <div class="btn-ghost" style="padding:5px 11px; font-size:11px;">Seç</div>
+        <div style="font-size:12px; color:#A1A1AA; margin:5px 0 9px;">Ekipman: Vücut Ağırlığı • Evde kolayca uygulanır</div>
+        <div class="btn-secondary" style="padding:6px 12px; font-size:11.5px;">Seç</div>
       </div>
 
-      <div style="margin-top:auto; background:rgba(9,10,18,0.6); border-radius:11px; padding:10px 12px; font-size:11px; color:#94A3B8; display:flex; justify-content:space-between; align-items:center;">
-        <span>Algılanan Yorgunluk (RPE): <b style="color:#F9A8D4;">8 / 10</b></span>
-        <span class="mono" style="color:#C4B5FD;">POST /api/v1/workouts/sync</span>
+      <div style="margin-top:auto; border-top:1px solid #24242B; padding-top:12px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px;">
+        <span style="color:#A1A1AA;">Hissedilen Antrenman Zorluğu</span>
+        <span class="pill p-rose">8 / 10 (Yoğun)</span>
       </div>
     </div>
   </div>
@@ -659,129 +658,131 @@ screen_3 = wrap_page("gymfit/studio", "gym", """
 
 
 # ==============================================================================
-# SCREEN 4: SMART PANTRY & RAG RECIPE RECOMMENDER (CHROMADB + ALLERGEN SHIELD)
+# SCREEN 4: MUTFAGIM & DOLABINDAKILERLE AKILLI TARIFLER
 # ==============================================================================
-screen_4 = wrap_page("pantry/rag-recipes", "pantry", """
+s4 = page("pantry", f"""
   <div class="topbar">
     <div>
-      <div class="page-title">Akıllı Mutfak & <span>ChromaDB RAG Tarif Motoru</span></div>
-      <div class="page-sub">3.320 temizlenmiş Türk tarifi üzerinde all-MiniLM-L6-v2 vektör araması ve %0 alerjen ihlali kalkanı</div>
+      <div class="title">Mutfağım ve Akıllı Tarifler</div>
+      <div class="subtitle">Evdeki malzemelerine ve kalan günlük makrona göre seçilmiş, sıfır israflı Türk mutfağı tarifleri.</div>
     </div>
-    <div class="top-badges">
-      <span class="badge b-emerald">🛡️ Laktozsuz & Fıstıksız Filtre Aktif</span>
-      <span class="badge b-violet">ChromaDB Cosine • P@5: 0.86</span>
+    <div class="top-actions">
+      <span class="pill p-green">{ICONS['shield']} Laktozsuz &amp; Fıstıksız Filtre Açık</span>
+      <div class="btn-primary">{ICONS['plus']} Malzeme Ekle</div>
     </div>
   </div>
 
-  <div class="grid" style="grid-template-columns: 0.85fr 1.65fr; flex: 1;">
-    <!-- Left Pantry Inventory -->
-    <div class="card" style="display:flex; flex-direction:column; gap:14px;">
-      <div class="card-title">🧊 Kiler Envanterim <span class="badge b-violet">9 Malzeme</span></div>
-      <div style="background:#0B0C16; border:1px solid rgba(168,85,247,0.3); border-radius:11px; padding:9px 12px; font-size:12px; color:#94A3B8;">
-        🔍 Malzeme ekle (örn: kırmızı mercimek)...
+  <div class="grid" style="grid-template-columns: 0.88fr 1.62fr; flex: 1;">
+    <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="card-head" style="margin-bottom:0;">
+        <span class="card-title">Buzdolabımdakiler</span>
+        <span class="pill p-volt">9 Malzeme</span>
+      </div>
+      <div class="input-box" style="padding:9px 12px;">
+        <span style="color:#71717A; display:flex;">{ICONS['search']}</span>
+        <span style="font-size:12.5px; color:#71717A;">Malzeme ara veya ekle...</span>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:7px;">
-        <span class="badge b-violet" style="padding:6px 11px;">✓ Tavuk Göğsü (500g)</span>
-        <span class="badge b-violet" style="padding:6px 11px;">✓ Kuru Soğan</span>
-        <span class="badge b-violet" style="padding:6px 11px;">✓ Yeşil Biber</span>
-        <span class="badge b-violet" style="padding:6px 11px;">✓ Domates</span>
-        <span class="badge b-violet" style="padding:6px 11px;">✓ Pirinç</span>
-        <span class="badge b-violet" style="padding:6px 11px;">✓ Zeytinyağı</span>
-        <span class="badge b-violet" style="padding:6px 11px;">✓ Sarımsak</span>
-        <span class="badge b-violet" style="padding:6px 11px;">✓ Salça</span>
-        <span class="badge b-violet" style="padding:6px 11px;">✓ Yumurta (6 ad.)</span>
+        <span class="pill p-volt" style="padding:6px 11px;">Tavuk Göğsü (500 g)</span>
+        <span class="pill p-muted" style="padding:6px 11px; color:#E4E4E7;">Kuru Soğan</span>
+        <span class="pill p-muted" style="padding:6px 11px; color:#E4E4E7;">Yeşil Biber</span>
+        <span class="pill p-muted" style="padding:6px 11px; color:#E4E4E7;">Domates</span>
+        <span class="pill p-muted" style="padding:6px 11px; color:#E4E4E7;">Pirinç</span>
+        <span class="pill p-muted" style="padding:6px 11px; color:#E4E4E7;">Zeytinyağı</span>
+        <span class="pill p-muted" style="padding:6px 11px; color:#E4E4E7;">Sarımsak</span>
+        <span class="pill p-muted" style="padding:6px 11px; color:#E4E4E7;">Domates Salçası</span>
+        <span class="pill p-muted" style="padding:6px 11px; color:#E4E4E7;">Yumurta (6 ad.)</span>
       </div>
 
-      <div style="border-top:1px solid rgba(255,255,255,0.07); padding-top:12px;">
-        <div style="font-size:11.5px; font-weight:700; color:#CBD5E1; margin-bottom:8px;">Arama Kısıtları</div>
-        <div style="display:flex; flex-direction:column; gap:8px; font-size:12px;">
-          <div style="display:flex; justify-content:space-between; background:rgba(255,255,255,0.03); padding:8px 11px; border-radius:9px;">
-            <span class="muted">Kategori</span><b>Ana Yemek</b>
-          </div>
-          <div style="display:flex; justify-content:space-between; background:rgba(255,255,255,0.03); padding:8px 11px; border-radius:9px;">
-            <span class="muted">Kalan Kalori Hedefi</span><b style="color:#C4B5FD;">≤ 905 kcal</b>
-          </div>
-          <div style="display:flex; justify-content:space-between; background:rgba(255,255,255,0.03); padding:8px 11px; border-radius:9px;">
-            <span class="muted">Maks. Pişirme Süresi</span><b>35 dk</b>
-          </div>
+      <div style="border-top:1px solid #24242B; padding-top:14px; display:flex; flex-direction:column; gap:9px;">
+        <div style="font-size:12px; font-weight:600; color:#A1A1AA;">Tercihler</div>
+        <div class="card-sub" style="padding:10px 12px; display:flex; justify-content:space-between; font-size:12.5px;">
+          <span style="color:#A1A1AA;">Öğün Türü</span><b>Ana Yemek</b>
+        </div>
+        <div class="card-sub" style="padding:10px 12px; display:flex; justify-content:space-between; font-size:12.5px;">
+          <span style="color:#A1A1AA;">Kalan Kalorine Uygun</span><b style="color:#C6F135;">En fazla 905 kcal</b>
+        </div>
+        <div class="card-sub" style="padding:10px 12px; display:flex; justify-content:space-between; font-size:12.5px;">
+          <span style="color:#A1A1AA;">Hazırlama Süresi</span><b>En fazla 35 dk</b>
         </div>
       </div>
 
       <div style="margin-top:auto;">
-        <div class="btn-primary" style="width:100%; justify-content:center; padding:12px;">🧠 RAG Vektör Araması Başlat</div>
-        <div style="text-align:center; font-size:10.5px; color:#64748B; margin-top:7px;" class="mono">GET /api/v1/recipes/recommend?mode=rag</div>
+        <div class="btn-primary" style="width:100%; justify-content:center; padding:12px;">Tarifleri Yenile</div>
       </div>
     </div>
 
-    <!-- Right RAG Recommendations -->
-    <div style="display:flex; flex-direction:column; gap:13px;">
-      <div class="card violet-highlight" style="padding:16px 18px;">
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <!-- Recipe 1 -->
+      <div class="card" style="border-color:#36401B; background:#161814;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <b style="font-size:17px; color:#FFF;">Tavuklu Sebzeli Sote & Pirinç Pilavı</b>
-            <span class="badge b-emerald">🛡️ Alerjen Güvenli</span>
+          <div style="display:flex; align-items:center; gap:9px;">
+            <b style="font-size:17px;">Tavuklu Sebzeli Sote &amp; Pirinç Pilavı</b>
+            <span class="pill p-green">{ICONS['shield']} Güvenli</span>
           </div>
-          <span class="badge b-violet" style="font-size:12px;">%94 Semantik Eşleşme</span>
+          <span class="pill p-volt" style="font-size:12px;">%94 Uyumlu</span>
         </div>
-        <div style="font-size:11.5px; color:#94A3B8; margin-bottom:10px;">
-          ID: <span class="mono">TR-0418</span> • Kategori: <b>Ana Yemek</b> • Hazırlık: <b>15 dk</b> • Pişirme: <b>25 dk</b> • <b>540 kcal | 44g Protein</b>
+        <div class="tnum" style="font-size:12.5px; color:#A1A1AA; margin-bottom:12px; display:flex; gap:14px; align-items:center;">
+          <span style="display:inline-flex; align-items:center; gap:4px;">{ICONS['clock']} 25 dk pişirme</span>
+          <span>540 kcal</span>
+          <b style="color:#FAFAFA;">44 g protein</b>
+          <span>Kolay</span>
         </div>
-        <div style="display:flex; gap:14px; font-size:12px; margin-bottom:11px;">
-          <div style="flex:1; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.28); border-radius:10px; padding:8px 11px;">
-            <span style="color:#6EE7B7; font-weight:700;">Evde Var (7/8):</span> tavuk göğsü, soğan, yeşil biber, domates, sarımsak, zeytinyağı, salça
+        <div style="display:flex; gap:12px; font-size:12px; margin-bottom:13px;">
+          <div style="flex:1; background:#11241E; border:1px solid #1C3D31; border-radius:10px; padding:9px 12px; color:#D1FAE5;">
+            <b style="color:#34D399;">Evde Var (7/8):</b> tavuk göğsü, soğan, yeşil biber, domates, sarımsak, zeytinyağı, salça
           </div>
-          <div style="width:210px; background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.28); border-radius:10px; padding:8px 11px;">
-            <span style="color:#FDA4AF; font-weight:700;">Eksik (1):</span> kekik / defne yaprağı
+          <div style="width:205px; background:#261519; border:1px solid #441E28; border-radius:10px; padding:9px 12px; color:#FECDD3;">
+            <b style="color:#FB7185;">Eksik (1):</b> kekik
           </div>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:11px; color:#C4B5FD;">✨ Sıfır israf skoru: %88 kiler kullanımı</span>
+          <span style="font-size:12px; color:#A1A1AA;">Kalan protein hedefinin tamamını karşılar.</span>
           <div style="display:flex; gap:8px;">
-            <div class="btn-ghost">Tarif Adımları</div>
-            <div class="btn-primary" style="padding:7px 14px; font-size:11.5px;">🛒 Eksiği ILP Sepetine Aktar</div>
+            <div class="btn-secondary" style="padding:7px 13px; font-size:12px;">Yapılışı Gör</div>
+            <div class="btn-primary" style="padding:7px 13px; font-size:12px;">{ICONS['bag']} Eksiği Sepete Ekle</div>
           </div>
         </div>
       </div>
 
-      <div class="card" style="padding:16px 18px;">
+      <!-- Recipe 2 -->
+      <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <b style="font-size:16px; color:#FFF;">Fırında Sebzeli Tavuk Güveç</b>
-            <span class="badge b-emerald">🛡️ Alerjen Güvenli</span>
+          <div style="display:flex; align-items:center; gap:9px;">
+            <b style="font-size:16px;">Fırında Sebzeli Tavuk Güveç</b>
+            <span class="pill p-green">{ICONS['shield']} Güvenli</span>
           </div>
-          <span class="badge b-violet">%89 Semantik Eşleşme</span>
+          <span class="pill p-muted" style="color:#FAFAFA;">%89 Uyumlu</span>
         </div>
-        <div style="font-size:11.5px; color:#94A3B8; margin-bottom:10px;">
-          ID: <span class="mono">TR-1102</span> • Kategori: <b>Ana Yemek</b> • Hazırlık: <b>20 dk</b> • Pişirme: <b>30 dk</b> • <b>485 kcal | 41g Protein</b>
+        <div class="tnum" style="font-size:12.5px; color:#A1A1AA; margin-bottom:10px; display:flex; gap:14px;">
+          <span>30 dk pişirme</span><span>485 kcal</span><b style="color:#FAFAFA;">41 g protein</b>
         </div>
-        <div style="display:flex; gap:14px; font-size:12px; margin-bottom:10px;">
-          <div style="flex:1; background:rgba(16,185,129,0.08); border-radius:10px; padding:8px 11px;">
-            <span style="color:#34D399; font-weight:700;">Evde Var (6/8):</span> tavuk, soğan, domates, biber, sarımsak, zeytinyağı
+        <div style="display:flex; gap:12px; font-size:12px; margin-bottom:12px;">
+          <div style="flex:1; background:#1C1C22; border-radius:10px; padding:8px 12px; color:#D4D4D8;">
+            <b style="color:#34D399;">Evde Var (6/8):</b> tavuk, soğan, domates, biber, sarımsak, zeytinyağı
           </div>
-          <div style="width:210px; background:rgba(244,63,94,0.08); border-radius:10px; padding:8px 11px;">
-            <span style="color:#FDA4AF; font-weight:700;">Eksik (2):</span> patates, mantar
+          <div style="width:205px; background:#1C1C22; border-radius:10px; padding:8px 12px; color:#FDA4AF;">
+            <b>Eksik (2):</b> patates, mantar
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <div class="btn-ghost">Tarif Adımları</div>
-          <div class="btn-ghost" style="border-color:#A855F7; color:#FFF;">🛒 Eksikleri Sepete Ekle</div>
+          <div class="btn-secondary" style="padding:7px 13px; font-size:12px;">Yapılışı Gör</div>
+          <div class="btn-secondary" style="padding:7px 13px; font-size:12px; border-color:#C6F135; color:#C6F135;">Eksikleri Sepete Ekle</div>
         </div>
       </div>
 
-      <div class="card" style="padding:15px 18px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <b style="font-size:16px; color:#FFF;">Domatesli Biberli Protein Menemen</b>
-            <span class="badge b-emerald">🛡️ Alerjen Güvenli</span>
+      <!-- Recipe 3 -->
+      <div class="card" style="padding:16px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <b style="font-size:16px;">Domatesli Biberli Protein Menemen</b>
+            <span class="pill p-green">{ICONS['shield']} Güvenli</span>
           </div>
-          <span class="badge b-cyan">%86 Semantik Eşleşme</span>
-        </div>
-        <div style="font-size:11.5px; color:#94A3B8; margin-bottom:8px;">
-          ID: <span class="mono">TR-2204</span> • Kategori: <b>Kahvaltı</b> • Hazırlık: <b>10 dk</b> • Pişirme: <b>12 dk</b> • <b>390 kcal | 26g Protein</b>
+          <span class="pill p-blue">%86 Uyumlu</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:12px; color:#34D399; font-weight:700;">✓ Eksik malzeme yok — Hemen pişirmeye hazır!</span>
-          <div class="btn-ghost">Öğün Olarak İşle →</div>
+          <span style="font-size:12.5px; color:#34D399; font-weight:600;">Eksik malzeme yok — 12 dakikada hemen pişirebilirsin (390 kcal • 26 g protein).</span>
+          <div class="btn-secondary" style="padding:7px 13px; font-size:12px;">Öğün Olarak Ekle {ICONS['arrow']}</div>
         </div>
       </div>
     </div>
@@ -790,124 +791,123 @@ screen_4 = wrap_page("pantry/rag-recipes", "pantry", """
 
 
 # ==============================================================================
-# SCREEN 5: ILP BUDGET-CONSTRAINED SMART SHOPPING CART (GOOGLE OR-TOOLS)
+# SCREEN 5: BUTCE DOSTU HAFTALIK ALISVERIS SEPETI
 # ==============================================================================
-screen_5 = wrap_page("shopping/ilp-optimizer", "cart", """
+s5 = page("cart", f"""
   <div class="topbar">
     <div>
-      <div class="page-title">Bütçe Kısıtlı <span>ILP Akıllı Alışveriş Sepeti</span></div>
-      <div class="page-sub">Haftalık menüden kiler envanteri düşüldükten sonra Google OR-Tools (CBC) ile protein/maliyet optimizasyonu</div>
+      <div class="title">Haftalık Alışveriş Sepeti</div>
+      <div class="subtitle">Evdeki malzemelerin düşüldü; belirlediğin 550 ₺ bütçe içinde en yüksek proteinli liste hazırlandı.</div>
     </div>
-    <div class="top-badges">
-      <span class="badge b-emerald">✓ %100 Bütçe Uyumu</span>
-      <span class="badge b-violet">OR-Tools ILP • Çözüm: 64 ms</span>
+    <div class="top-actions">
+      <span class="pill p-green">{ICONS['check']} Bütçe İçinde (492 ₺)</span>
+      <div class="btn-primary">Listeyi Yeniden Hesapla</div>
     </div>
   </div>
 
-  <div class="grid" style="grid-template-columns: 1.45fr 1fr; flex: 1;">
+  <div class="grid" style="grid-template-columns: 1.48fr 1fr; flex: 1;">
     <div class="card" style="display:flex; flex-direction:column;">
-      <div class="card-title">📋 Kiler Düşümlü Haftalık Optimize Tedarik Listesi <span class="badge b-cyan">6 Eksik Ürün (4 Ürün Kilerden Düşüldü)</span></div>
-      <table>
-        <thead><tr><th>Durum</th><th>Ürün & Optimize Paket</th><th>Reyon</th><th>Protein</th><th>Birim Fiyat</th></tr></thead>
+      <div class="card-head">
+        <span class="card-title">Alınacaklar (6 Ürün)</span>
+        <span class="pill p-muted">4 ürün evde olduğu için çıkarıldı</span>
+      </div>
+      <table class="tnum">
+        <thead><tr><th style="width:42px;"></th><th>Ürün</th><th>Reyon</th><th>Protein</th><th style="text-align:right;">Tahmini Fiyat</th></tr></thead>
         <tbody>
           <tr>
-            <td><span style="color:#A855F7; font-size:16px;">☐</span></td>
-            <td><b>Tavuk Göğsü (Fileto)</b><br><span style="font-size:10.5px; color:#34D399;">En yüksek Protein/₺ seçimi</span></td>
-            <td><span class="badge b-pink">Kasap</span></td>
-            <td class="mono"><b>230 g</b></td>
-            <td class="mono"><b>185 ₺</b></td>
+            <td><div style="width:18px; height:18px; border:1.8px solid #52525B; border-radius:5px;"></div></td>
+            <td><b>Tavuk Göğsü Fileto (1 kg)</b><br><span style="font-size:11.5px; color:#34D399;">En verimli protein seçimi</span></td>
+            <td><span class="pill p-rose">Kasap</span></td>
+            <td><b>230 g</b></td>
+            <td style="text-align:right;"><b>185 ₺</b></td>
           </tr>
           <tr>
-            <td><span style="color:#A855F7; font-size:16px;">☐</span></td>
-            <td><b>Kırmızı Mercimek (1 kg)</b><br><span style="font-size:10.5px; color:#94A3B8;">Bitkisel protein & lif desteği</span></td>
-            <td><span class="badge b-violet">Bakliyat</span></td>
-            <td class="mono"><b>240 g</b></td>
-            <td class="mono"><b>58 ₺</b></td>
+            <td><div style="width:18px; height:18px; border:1.8px solid #52525B; border-radius:5px;"></div></td>
+            <td><b>Kırmızı Mercimek (1 kg)</b><br><span style="font-size:11.5px; color:#71717A;">Bitkisel protein &amp; lif</span></td>
+            <td><span class="pill p-muted">Bakliyat</span></td>
+            <td><b>240 g</b></td>
+            <td style="text-align:right;"><b>58 ₺</b></td>
           </tr>
           <tr>
-            <td><span style="color:#A855F7; font-size:16px;">☐</span></td>
-            <td><b>Yulaf Ezmesi (1 kg)</b><br><span style="font-size:10.5px; color:#94A3B8;">Haftalık kahvaltı karbonhidratı</span></td>
-            <td><span class="badge b-violet">Kuru Gıda</span></td>
-            <td class="mono"><b>130 g</b></td>
-            <td class="mono"><b>64 ₺</b></td>
+            <td><div style="width:18px; height:18px; border:1.8px solid #52525B; border-radius:5px;"></div></td>
+            <td><b>Yulaf Ezmesi (1 kg)</b><br><span style="font-size:11.5px; color:#71717A;">Haftalık kahvaltı için</span></td>
+            <td><span class="pill p-muted">Kuru Gıda</span></td>
+            <td><b>130 g</b></td>
+            <td style="text-align:right;"><b>64 ₺</b></td>
           </tr>
           <tr>
-            <td><span style="color:#A855F7; font-size:16px;">☐</span></td>
-            <td><b>Köy Yumurtası (15'li)</b><br><span style="font-size:10.5px; color:#94A3B8;">Kilerdeki 6 adet düşüldü</span></td>
-            <td><span class="badge b-cyan">Kahvaltılık</span></td>
-            <td class="mono"><b>95 g</b></td>
-            <td class="mono"><b>75 ₺</b></td>
+            <td><div style="width:18px; height:18px; border:1.8px solid #52525B; border-radius:5px;"></div></td>
+            <td><b>Köy Yumurtası (15'li)</b><br><span style="font-size:11.5px; color:#71717A;">Evdeki 6 adet düşüldü</span></td>
+            <td><span class="pill p-blue">Kahvaltılık</span></td>
+            <td><b>95 g</b></td>
+            <td style="text-align:right;"><b>75 ₺</b></td>
           </tr>
           <tr>
-            <td><span style="color:#10B981; font-size:16px;">☑</span></td>
-            <td><span style="text-decoration:line-through; color:#64748B;"><b>Ispanak & Mantar (750 g)</b></span></td>
-            <td><span class="badge b-emerald">Manav</span></td>
-            <td class="mono muted">22 g</td>
-            <td class="mono muted">68 ₺</td>
+            <td><div style="width:18px; height:18px; background:#C6F135; color:#0B0B0D; border-radius:5px; display:flex; align-items:center; justify-content:center;">{ICONS['check']}</div></td>
+            <td><span style="text-decoration:line-through; color:#71717A;">Ispanak &amp; Mantar (750 g)</span></td>
+            <td><span class="pill p-green">Manav</span></td>
+            <td style="color:#71717A;">22 g</td>
+            <td style="text-align:right; color:#71717A;">68 ₺</td>
           </tr>
           <tr>
-            <td><span style="color:#10B981; font-size:16px;">☑</span></td>
-            <td><span style="text-decoration:line-through; color:#64748B;"><b>Patates & Mevsim Yeşilliği</b></span></td>
-            <td><span class="badge b-emerald">Manav</span></td>
-            <td class="mono muted">14 g</td>
-            <td class="mono muted">42 ₺</td>
+            <td><div style="width:18px; height:18px; background:#C6F135; color:#0B0B0D; border-radius:5px; display:flex; align-items:center; justify-content:center;">{ICONS['check']}</div></td>
+            <td><span style="text-decoration:line-through; color:#71717A;">Patates &amp; Mevsim Yeşilliği</span></td>
+            <td><span class="pill p-green">Manav</span></td>
+            <td style="color:#71717A;">14 g</td>
+            <td style="text-align:right; color:#71717A;">42 ₺</td>
           </tr>
         </tbody>
       </table>
 
-      <div style="margin-top:auto; background:rgba(124,58,237,0.1); border:1px solid rgba(168,85,247,0.28); border-radius:12px; padding:11px 14px; display:flex; justify-content:space-between; align-items:center;">
-        <div style="font-size:11.5px; color:#DDD6FE;">
-          ♻️ <b>Kiler Tasarrufu:</b> Zeytinyağı, pirinç, salça ve soğan evde mevcut olduğu için çift alım engellendi (<b>-148 ₺</b>).
-        </div>
-        <div class="btn-primary" style="padding:7px 14px; font-size:11.5px;">↻ Sepeti Yeniden Optimize Et</div>
+      <div style="margin-top:auto; background:#1C1C22; border:1px solid #2A2A34; border-radius:12px; padding:12px 15px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12.5px; color:#D4D4D8;">Zeytinyağı, pirinç, salça ve soğan dolabında olduğu için listeden çıkarıldı.</span>
+        <span class="pill p-green">-148 ₺ İsraf Önleme</span>
       </div>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:16px;">
-      <div class="card violet-highlight">
-        <div class="card-title">💰 Bütçe Tavanı & Tasarruf Analitiği <span class="badge b-emerald">%23.1 Tasarruf</span></div>
-        <div style="margin-bottom:14px;">
-          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
-            <span class="muted">Haftalık Bütçe Tavanı (B_max):</span>
-            <b style="color:#C4B5FD; font-size:15px;" class="mono">550 ₺</b>
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Bütçe ve Tasarruf Özeti</span>
+          <span class="pill p-volt">%23,1 Tasarruf</span>
+        </div>
+        <div style="margin-bottom:16px;">
+          <div class="tnum" style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:7px;">
+            <span style="color:#A1A1AA;">Haftalık Bütçe Sınırın</span>
+            <b style="color:#C6F135; font-size:15px;">550 ₺</b>
           </div>
-          <div class="bar-bg" style="height:10px;">
-            <div class="bar-fill" style="width:89%; background:linear-gradient(90deg, #7C3AED, #EC4899);"></div>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:10.5px; color:#94A3B8; margin-top:4px;">
-            <span>Optimize Tutar: 492 ₺</span><span>Kalan Pay: +58 ₺</span>
+          <div class="bar-track" style="height:9px;"><div class="bar-fill" style="width:89%; background:#C6F135;"></div></div>
+          <div class="tnum" style="display:flex; justify-content:space-between; font-size:11.5px; color:#71717A; margin-top:5px;">
+            <span>Sepet Tutarı: 492 ₺</span><span>Kalan Bütçe: 58 ₺</span>
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-          <div style="background:rgba(9,10,18,0.65); border-radius:12px; padding:12px; border:1px solid rgba(255,255,255,0.08);">
-            <div style="font-size:10.5px; color:#94A3B8;">Sezgisel (Standart) Sepet</div>
-            <div style="font-size:22px; font-weight:800; color:#94A3B8; text-decoration:line-through; margin-top:3px;">640 ₺</div>
+        <div class="grid g-2" style="gap:10px; margin-bottom:14px;">
+          <div class="card-sub">
+            <div style="font-size:11.5px; color:#71717A;">Standart Alışveriş</div>
+            <div class="tnum" style="font-size:22px; font-weight:700; color:#71717A; text-decoration:line-through; margin-top:3px;">640 ₺</div>
           </div>
-          <div style="background:rgba(16,185,129,0.14); border-radius:12px; padding:12px; border:1px solid rgba(16,185,129,0.4);">
-            <div style="font-size:10.5px; color:#6EE7B7;">ILP Optimize Sepet</div>
-            <div style="font-size:24px; font-weight:800; color:#34D399; margin-top:3px;">492 ₺</div>
+          <div style="background:#11241E; border:1px solid #1C3D31; border-radius:12px; padding:13px 15px;">
+            <div style="font-size:11.5px; color:#6EE7B7;">Akıllı Sepetin</div>
+            <div class="tnum" style="font-size:24px; font-weight:800; color:#34D399; margin-top:3px;">492 ₺</div>
           </div>
         </div>
 
-        <div style="background:rgba(9,10,18,0.65); border-radius:11px; padding:10px 12px; font-size:11.5px; display:flex; flex-direction:column; gap:5px;">
-          <div style="display:flex; justify-content:space-between;"><span class="muted">Sağlanan Haftalık Protein:</span><b style="color:#C4B5FD;">731 g (%100 Hedef)</b></div>
-          <div style="display:flex; justify-content:space-between;"><span class="muted">Protein Başına Maliyet:</span><b style="color:#34D399;">0.67 ₺ / g protein</b></div>
-          <div style="display:flex; justify-content:space-between;"><span class="muted">Alerjen Kontrolü:</span><b style="color:#34D399;">Laktoz & Fıstık %0</b></div>
+        <div class="card-sub tnum" style="display:flex; flex-direction:column; gap:7px; font-size:12.5px;">
+          <div style="display:flex; justify-content:space-between;"><span style="color:#A1A1AA;">Toplam Haftalık Protein</span><b style="color:#FAFAFA;">731 g (%100 Hedef)</b></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:#A1A1AA;">Gram Protein Maliyeti</span><b style="color:#34D399;">0,67 ₺ / g</b></div>
+          <div style="display:flex; justify-content:space-between;"><span style="color:#A1A1AA;">Alerjen Kontrolü</span><b style="color:#34D399;">Laktoz &amp; Fıstık Yok</b></div>
         </div>
       </div>
 
-      <div class="card" style="flex:1; display:flex; flex-direction:column; gap:10px;">
-        <div class="card-title">⚙️ Matematiksel Model & B Planı (Risk R3)</div>
-        <div class="mono" style="font-size:11px; color:#DDD6FE; background:#0B0C16; border:1px solid rgba(168,85,247,0.22); padding:10px 12px; border-radius:10px; line-height:1.6;">
-          min  Σ (c_i · x_i)<br>
-          s.t. Σ (p_i · x_i) ≥ P_target - P_pantry<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Σ (c_i · x_i) ≤ B_max (550 ₺)<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x_i ∈ Z≥0, allergen(i) = 0
+      <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="card-title" style="margin-bottom:8px;">Esnek Bütçe Güvencesi</div>
+          <div style="font-size:12.5px; color:#A1A1AA; line-height:1.6;">
+            Bütçeni çok daha düşük bir sınıra çekersen (örneğin 300 ₺), uygulama hata vermek yerine en yüksek protein/fiyat oranına sahip alternatif listeyi otomatik olarak önerir.
+          </div>
         </div>
-        <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:9px 11px; font-size:11px; color:#FDE68A;">
-          🛡️ <b>Gevşetilmiş Kısıt (Relaxed Fallback):</b> Aşırı düşük bütçede ILP çözümsüz kalırsa sistem otomatik olarak protein alt sınırını %10 esneterek alternatif en ekonomik sepeti üretir.
-        </div>
+        <div class="btn-secondary" style="justify-content:center; width:100%;">Alınanları Buzdolabıma Aktar {ICONS['arrow']}</div>
       </div>
     </div>
   </div>
@@ -915,157 +915,143 @@ screen_5 = wrap_page("shopping/ilp-optimizer", "cart", """
 
 
 # ==============================================================================
-# SCREEN 6: SMART SUPPLEMENT TRACKER & WEEKLY PERFORMANCE ANALYTICS
+# SCREEN 6: TAKVIYELER & HAFTALIK ILERLEME
 # ==============================================================================
-screen_6 = wrap_page("supplements/analytics", "supp", """
+s6 = page("supp", f"""
   <div class="topbar">
     <div>
-      <div class="page-title">Akıllı Supplement Takipçisi & <span>Haftalık Analitik</span></div>
-      <div class="page-sub">Takviye alımlarının protein sayacına ve günlük su hedefine otomatik yansıtılması + 7 günlük ilerleme</div>
+      <div class="title">Takviyeler ve Haftalık İlerleme</div>
+      <div class="subtitle">Günlük takviye düzenin protein sayacına ve su hedefine otomatik yansır.</div>
     </div>
-    <div class="top-badges">
-      <span class="badge b-cyan">💧 Kreatin → +500 ml Oto-Senkron</span>
-      <span class="badge b-violet">Haftalık Uyum Skoru: %93</span>
+    <div class="top-actions">
+      <span class="pill p-blue">{ICONS['droplet']} Kreatin: +500 ml Su Aktif</span>
+      <div class="btn-primary">{ICONS['plus']} Takviye Ekle</div>
     </div>
   </div>
 
-  <!-- Supplement Cards -->
   <div class="grid g-3">
-    <div class="card violet-highlight">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span style="font-size:15px; font-weight:800;">🥤 Whey Protein İzole</span>
-        <span class="badge b-emerald">✓ Alındı (18:50)</span>
+    <div class="card">
+      <div class="card-head" style="margin-bottom:8px;">
+        <span class="card-title">Whey Protein İzole</span>
+        <span class="pill p-green">{ICONS['check']} 18:50</span>
       </div>
-      <div style="font-size:12px; color:#CBD5E1; margin-bottom:12px;">Doz: <b>1 Ölçek (30 g)</b> • Laktozsuz İzole</div>
-      <div style="background:rgba(124,58,237,0.22); border-radius:10px; padding:9px 11px; font-size:11.5px; color:#DDD6FE;">
-        ⚡ Canlı protein sayacına <b>+25 g</b> otomatik eklendi.
+      <div style="font-size:12.5px; color:#A1A1AA; margin-bottom:14px;">1 Ölçek (30 g) • Laktozsuz İzole</div>
+      <div style="background:#1E2313; color:#C6F135; border-radius:10px; padding:9px 12px; font-size:12px; font-weight:600;">
+        Günlük protein sayacına +25 g eklendi.
       </div>
     </div>
 
-    <div class="card" style="border-color:rgba(6,182,212,0.45); background:linear-gradient(145deg, rgba(6,182,212,0.14), rgba(18,20,34,0.92));">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span style="font-size:15px; font-weight:800;">⚡ Kreatin Monohidrat</span>
-        <span class="badge b-emerald">✓ Alındı (18:50)</span>
+    <div class="card" style="border-color:#1E3A4C;">
+      <div class="card-head" style="margin-bottom:8px;">
+        <span class="card-title">Kreatin Monohidrat</span>
+        <span class="pill p-green">{ICONS['check']} 18:50</span>
       </div>
-      <div style="font-size:12px; color:#CBD5E1; margin-bottom:12px;">Doz: <b>5 g</b> • Günlük Seri: <b>18 Gün 🔥</b></div>
-      <div style="background:rgba(6,182,212,0.18); border-radius:10px; padding:9px 11px; font-size:11.5px; color:#A5F3FC;">
-        💧 Günlük su hedefi 3.000 ml → <b>3.500 ml (+500 ml)</b> güncellendi!
+      <div style="font-size:12.5px; color:#A1A1AA; margin-bottom:14px;">5 g • Kesintisiz Seri: <b style="color:#FAFAFA;">18 Gün</b></div>
+      <div style="background:#10212B; color:#38BDF8; border-radius:10px; padding:9px 12px; font-size:12px; font-weight:600;">
+        Su hedefin 3,0 L → 3,5 L (+500 ml) güncellendi.
       </div>
     </div>
 
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span style="font-size:15px; font-weight:800;">☀️ Vitamin D3 + Omega-3</span>
-        <span class="badge b-amber">⏳ Bekliyor</span>
+      <div class="card-head" style="margin-bottom:8px;">
+        <span class="card-title">Vitamin D3 + Omega-3</span>
+        <span class="pill p-amber">Bekliyor</span>
       </div>
-      <div style="font-size:12px; color:#94A3B8; margin-bottom:12px;">Doz: <b>2000 IU + 1000 mg</b> • Akşam yemeği ile</div>
-      <div class="btn-primary" style="width:100%; justify-content:center; padding:8px;">+ Alındı Olarak İşaretle</div>
+      <div style="font-size:12.5px; color:#A1A1AA; margin-bottom:14px;">2000 IU + 1000 mg • Akşam yemeğiyle</div>
+      <div class="btn-primary" style="width:100%; justify-content:center; padding:8px 12px; font-size:12.5px;">Aldım Olarak İşaretle</div>
     </div>
   </div>
 
-  <!-- Weekly Analytics Charts -->
   <div class="grid g-2" style="flex:1;">
     <div class="card" style="display:flex; flex-direction:column;">
-      <div class="card-title">📊 7 Günlük Kalori Dengesi (Tüketilen vs. Dinamik Kota) <span class="badge b-violet">Ort. Sapma: 38 kcal</span></div>
-      <svg width="100%" height="235" viewBox="0 0 540 235" style="margin-top:8px;">
-        <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
-          <line x1="42" y1="25" x2="520" y2="25"/><line x1="42" y1="75" x2="520" y2="75"/>
-          <line x1="42" y1="125" x2="520" y2="125"/><line x1="42" y1="175" x2="520" y2="175"/>
+      <div class="card-head">
+        <span class="card-title">7 Günlük Kalori Uyumu</span>
+        <span class="pill p-volt">Ort. Sapma: 38 kcal</span>
+      </div>
+      <svg width="100%" height="232" viewBox="0 0 540 232" style="margin-top:6px;">
+        <g stroke="#24242C" stroke-width="1">
+          <line x1="42" y1="24" x2="520" y2="24"/><line x1="42" y1="74" x2="520" y2="74"/>
+          <line x1="42" y1="124" x2="520" y2="124"/><line x1="42" y1="174" x2="520" y2="174"/>
         </g>
-        <g fill="#64748B" font-size="10" font-family="JetBrains Mono">
-          <text x="2" y="29">3000</text><text x="2" y="79">2500</text><text x="2" y="129">2000</text><text x="2" y="179">1500</text>
+        <g fill="#71717A" font-size="10.5" font-family="Inter">
+          <text x="2" y="28">3000</text><text x="2" y="78">2500</text><text x="2" y="128">2000</text><text x="2" y="178">1500</text>
         </g>
-        <!-- Bars: Target (violet) & Consumed (pink/cyan) -->
-        <g>
-          <!-- Pzt -->
-          <rect x="62" y="45" width="20" height="150" rx="5" fill="rgba(139,92,246,0.35)"/><rect x="85" y="50" width="20" height="145" rx="5" fill="#A855F7"/>
-          <text x="83" y="214" text-anchor="middle" fill="#94A3B8" font-size="11">Pzt</text>
-          <!-- Sal -->
-          <rect x="128" y="84" width="20" height="111" rx="5" fill="rgba(139,92,246,0.35)"/><rect x="151" y="88" width="20" height="107" rx="5" fill="#A855F7"/>
-          <text x="149" y="214" text-anchor="middle" fill="#94A3B8" font-size="11">Sal</text>
-          <!-- Çar -->
-          <rect x="194" y="38" width="20" height="157" rx="5" fill="rgba(139,92,246,0.35)"/><rect x="217" y="42" width="20" height="153" rx="5" fill="#C026D3"/>
-          <text x="215" y="214" text-anchor="middle" fill="#94A3B8" font-size="11">Çar</text>
-          <!-- Per -->
-          <rect x="260" y="84" width="20" height="111" rx="5" fill="rgba(139,92,246,0.35)"/><rect x="283" y="80" width="20" height="115" rx="5" fill="#A855F7"/>
-          <text x="281" y="214" text-anchor="middle" fill="#94A3B8" font-size="11">Per</text>
-          <!-- Cum -->
-          <rect x="326" y="42" width="20" height="153" rx="5" fill="rgba(139,92,246,0.35)"/><rect x="349" y="47" width="20" height="148" rx="5" fill="#EC4899"/>
-          <text x="347" y="214" text-anchor="middle" fill="#94A3B8" font-size="11">Cum</text>
-          <!-- Cmt -->
-          <rect x="392" y="52" width="20" height="143" rx="5" fill="rgba(139,92,246,0.35)"/><rect x="415" y="56" width="20" height="139" rx="5" fill="#A855F7"/>
-          <text x="413" y="214" text-anchor="middle" fill="#94A3B8" font-size="11">Cmt</text>
-          <!-- Paz -->
-          <rect x="458" y="40" width="20" height="155" rx="5" fill="rgba(139,92,246,0.35)"/><rect x="481" y="75" width="20" height="120" rx="5" fill="#10B981"/>
-          <text x="479" y="214" text-anchor="middle" fill="#FFF" font-size="11" font-weight="700">Bugün</text>
+        <g font-family="Inter" font-size="11">
+          <rect x="62" y="44" width="20" height="150" rx="5" fill="#2A2A34"/><rect x="85" y="49" width="20" height="145" rx="5" fill="#C6F135"/>
+          <text x="83" y="214" text-anchor="middle" fill="#A1A1AA">Pzt</text>
+          <rect x="128" y="84" width="20" height="110" rx="5" fill="#2A2A34"/><rect x="151" y="88" width="20" height="106" rx="5" fill="#C6F135"/>
+          <text x="149" y="214" text-anchor="middle" fill="#A1A1AA">Sal</text>
+          <rect x="194" y="38" width="20" height="156" rx="5" fill="#2A2A34"/><rect x="217" y="43" width="20" height="151" rx="5" fill="#C6F135"/>
+          <text x="215" y="214" text-anchor="middle" fill="#A1A1AA">Çar</text>
+          <rect x="260" y="84" width="20" height="110" rx="5" fill="#2A2A34"/><rect x="283" y="80" width="20" height="114" rx="5" fill="#C6F135"/>
+          <text x="281" y="214" text-anchor="middle" fill="#A1A1AA">Per</text>
+          <rect x="326" y="42" width="20" height="152" rx="5" fill="#2A2A34"/><rect x="349" y="46" width="20" height="148" rx="5" fill="#C6F135"/>
+          <text x="347" y="214" text-anchor="middle" fill="#A1A1AA">Cum</text>
+          <rect x="392" y="52" width="20" height="142" rx="5" fill="#2A2A34"/><rect x="415" y="56" width="20" height="138" rx="5" fill="#C6F135"/>
+          <text x="413" y="214" text-anchor="middle" fill="#A1A1AA">Cmt</text>
+          <rect x="458" y="40" width="20" height="154" rx="5" fill="#2A2A34"/><rect x="481" y="76" width="20" height="118" rx="5" fill="#34D399"/>
+          <text x="479" y="214" text-anchor="middle" fill="#FAFAFA" font-weight="700">Bugün</text>
         </g>
       </svg>
-      <div style="display:flex; gap:16px; font-size:11px; color:#94A3B8; justify-content:center;">
-        <span><b style="color:#8B5CF6;">■</b> Dinamik Kota (BMR + Spor)</span>
-        <span><b style="color:#EC4899;">■</b> Tüketilen Kalori</span>
-        <span><b style="color:#10B981;">■</b> Bugün (Devam)</span>
+      <div style="display:flex; gap:18px; font-size:11.5px; color:#A1A1AA; justify-content:center;">
+        <span><b style="color:#52525B;">■</b> Dinamik Hedef</span>
+        <span><b style="color:#C6F135;">■</b> Alınan Kalori</span>
+        <span><b style="color:#34D399;">■</b> Bugün (Devam)</span>
       </div>
     </div>
 
     <div class="card" style="display:flex; flex-direction:column; gap:12px;">
-      <div class="card-title">🏆 Haftalık Özet Performans Karnesi <span class="badge b-emerald">Hedefle Uyumlu</span></div>
-      <div class="grid g-2" style="gap:10px;">
-        <div style="background:rgba(124,58,237,0.12); border:1px solid rgba(168,85,247,0.28); border-radius:12px; padding:13px;">
-          <div style="font-size:11px; color:#C4B5FD;">Toplam Antrenman Hacmi</div>
-          <div style="font-size:24px; font-weight:800; margin-top:4px;">14.820 <span style="font-size:12px; color:#A78BFA;">kg</span></div>
-          <div style="font-size:11px; color:#34D399; margin-top:2px;">▲ Geçen haftaya göre +%6.4</div>
-        </div>
-        <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.28); border-radius:12px; padding:13px;">
-          <div style="font-size:11px; color:#6EE7B7;">Haftalık Mutfak Tasarrufu</div>
-          <div style="font-size:24px; font-weight:800; color:#34D399; margin-top:4px;">148 <span style="font-size:12px;">₺</span></div>
-          <div style="font-size:11px; color:#A7F3D0; margin-top:2px;">ILP + Sıfır İsraf Kiler Motoru</div>
-        </div>
-        <div style="background:rgba(6,182,212,0.1); border:1px solid rgba(6,182,212,0.28); border-radius:12px; padding:13px;">
-          <div style="font-size:11px; color:#67E8F9;">Ortalama Günlük Protein</div>
-          <div style="font-size:24px; font-weight:800; color:#67E8F9; margin-top:4px;">126 <span style="font-size:12px;">g / gün</span></div>
-          <div style="font-size:11px; color:#A5F3FC; margin-top:2px;">Whey dahil %98 hedef uyumu</div>
-        </div>
-        <div style="background:rgba(236,72,153,0.1); border:1px solid rgba(236,72,153,0.28); border-radius:12px; padding:13px;">
-          <div style="font-size:11px; color:#F9A8D4;">Kreatin & Hidrasyon Serisi</div>
-          <div style="font-size:24px; font-weight:800; color:#F472B6; margin-top:4px;">18 <span style="font-size:12px;">gün</span></div>
-          <div style="font-size:11px; color:#FBCFE8; margin-top:2px;">Ort. 3.420 ml/gün su tüketimi</div>
-        </div>
+      <div class="card-head" style="margin-bottom:0;">
+        <span class="card-title">Haftalık Performans Özeti</span>
+        <span class="pill p-green">%93 Plan Uyumu</span>
       </div>
-      <div style="margin-top:auto; font-size:11.5px; color:#94A3B8; background:rgba(255,255,255,0.03); padding:10px 12px; border-radius:10px; display:flex; justify-content:space-between;">
-        <span>Veri Dışa Aktarım (CSV / PDF Rapor)</span>
-        <span class="mono" style="color:#C4B5FD;">GET /api/v1/analytics/weekly</span>
+      <div class="grid g-2 tnum" style="gap:12px; flex:1;">
+        <div class="card-sub" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="font-size:12px; color:#A1A1AA;">Toplam Antrenman Hacmi</div>
+          <div style="font-size:26px; font-weight:800;">14.820 <span style="font-size:13px; color:#71717A;">kg</span></div>
+          <div style="font-size:11.5px; color:#C6F135; font-weight:600;">Geçen haftaya göre +%6,4</div>
+        </div>
+        <div class="card-sub" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="font-size:12px; color:#A1A1AA;">Mutfak Tasarrufu</div>
+          <div style="font-size:26px; font-weight:800; color:#34D399;">148 <span style="font-size:13px;">₺</span></div>
+          <div style="font-size:11.5px; color:#A1A1AA;">Akıllı sepet &amp; kiler planı</div>
+        </div>
+        <div class="card-sub" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="font-size:12px; color:#A1A1AA;">Günlük Ortalama Protein</div>
+          <div style="font-size:26px; font-weight:800;">126 <span style="font-size:13px; color:#71717A;">g</span></div>
+          <div style="font-size:11.5px; color:#34D399; font-weight:600;">Hedefin %98'i karşılandı</div>
+        </div>
+        <div class="card-sub" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="font-size:12px; color:#A1A1AA;">Hidrasyon Ortalaması</div>
+          <div style="font-size:26px; font-weight:800; color:#38BDF8;">3,42 <span style="font-size:13px;">L / gün</span></div>
+          <div style="font-size:11.5px; color:#A1A1AA;">18 günlük kreatin serisi</div>
+        </div>
       </div>
     </div>
   </div>
 """)
 
-
 SCREENS = [
-    ("ui_01_onboarding_profile", screen_1),
-    ("ui_02_dashboard_cockpit", screen_2),
-    ("ui_03_gymfit_1rm_substitute", screen_3),
-    ("ui_04_pantry_rag_recipes", screen_4),
-    ("ui_05_ilp_shopping_cart", screen_5),
-    ("ui_06_supplements_analytics", screen_6),
+    ("ui_01_onboarding_profile", s1),
+    ("ui_02_dashboard_cockpit", s2),
+    ("ui_03_gymfit_1rm_substitute", s3),
+    ("ui_04_pantry_rag_recipes", s4),
+    ("ui_05_ilp_shopping_cart", s5),
+    ("ui_06_supplements_analytics", s6),
 ]
 
 for name, html in SCREENS:
-    html_path = os.path.join(HTML_DIR, f"{name}.html")
-    png_path = os.path.join(OUT_DIR, f"{name}.png")
-    with open(html_path, "w", encoding="utf-8") as f:
+    hpath = os.path.join(HTML_DIR, f"{name}.html")
+    ppath = os.path.join(OUT_DIR, f"{name}.png")
+    with open(hpath, "w", encoding="utf-8") as f:
         f.write(html)
     cmd = [
-        CHROME_PATH,
-        "--headless=new",
-        "--disable-gpu",
-        "--hide-scrollbars",
-        "--force-device-scale-factor=2",
-        "--window-size=1440,900",
-        f"--screenshot={png_path}",
-        f"file:///{html_path.replace(os.sep, '/')}",
+        CHROME_PATH, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+        "--force-device-scale-factor=2", "--window-size=1440,900",
+        f"--screenshot={ppath}", f"file:///{hpath.replace(os.sep, '/')}"
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0:
-        print(f"ERROR rendering {name}: {res.stderr}")
+        print(f"ERROR {name}: {res.stderr}")
     else:
-        print(f"OK rendered {png_path} ({os.path.getsize(png_path)//1024} KB)")
+        print(f"OK {name}.png ({os.path.getsize(ppath)//1024} KB)")

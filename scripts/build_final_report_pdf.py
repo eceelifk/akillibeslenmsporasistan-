@@ -193,8 +193,8 @@ code, .mono {
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
 }
 .figure-block.ui-fig img {
-  border: 2px solid #7C3AED;
-  box-shadow: 0 6px 18px rgba(76, 29, 149, 0.16);
+  border: 2px solid #26262E;
+  box-shadow: 0 6px 18px rgba(11, 11, 13, 0.18);
 }
 .fig-caption {
   font-size: 8.5pt; color: #475569; margin-top: 5px; font-weight: 600;
@@ -340,7 +340,7 @@ html_content = f"""<!DOCTYPE html>
 
   <div class="callout" style="margin-top:8px; padding:8px 12px; font-size:8.6pt;">
     <div class="callout-title">Şekiller ve Teknik Çıktılar Özeti</div>
-    Bu rapor toplam <b>20 adet yüksek çözünürlüklü şekil</b> (14 teknik/UML/ER/Gantt/DevOps diyagramı + 6 karanlık-mor atletik tema React UI mockup ekranı) ve <b>15 yapılandırılmış mühendislik tablosu</b> içermektedir. Tüm veri istatistikleri proje deposundaki gerçek veri setleri üzerinde çalıştırılan <code>scripts/preprocess_datasets.py</code> betiğinin doğrulanmış çıktılarıdır.
+    Bu rapor toplam <b>20 adet yüksek çözünürlüklü şekil</b> (14 teknik/UML/ER/Gantt/DevOps diyagramı + 6 mat karbon–volt ticari React UI mockup ekranı) ve <b>15 yapılandırılmış mühendislik tablosu</b> içermektedir. Tüm veri istatistikleri proje deposundaki gerçek veri setleri üzerinde çalıştırılan <code>scripts/preprocess_datasets.py</code> betiğinin doğrulanmış çıktılarıdır.
   </div>
 </section>
 
@@ -631,7 +631,7 @@ html_content = f"""<!DOCTYPE html>
 
   <div class="page-break"></div>
   <h2>6.3. Front-End Tasarımı (React 18 SPA, Ekran Geçiş Akışı ve UI Mockup'ları)</h2>
-  <p>Kullanıcı arayüzü, modern yüksek performanslı spor uygulamalarının (Whoop, Equinox, Fitbod) estetiğinden esinlenen <b>Atletik Koyu Obsidyen &amp; Kraliyet Moru (Dark Obsidian + Electric Royal Violet)</b> tasarım sistemiyle <b>React 18 + TypeScript + Tailwind CSS</b> için tasarlanmıştır. Mor tonları (`#7C3AED` / `#A855F7`) odaklanma ve yapay zekâ zekâsını, pembe/kırmızı tonları (`#EC4899`) antrenman eforunu, zümrüt yeşili (`#10B981`) alerjen güvenliği ve bütçe tasarrufunu, camgöbeği (`#06B6D4`) ise hidrasyon ve protein senkronizasyonunu görsel olarak kodlamaktadır.</p>
+  <p>Kullanıcı arayüzü, piyasadaki ticari profesyonel spor uygulamalarının (Whoop, Hevy, Nike Training Club) yalın ve yüksek kontrastlı estetiğini temel alan <b>Mat Karbon &amp; Atletik Volt (Matte Carbon <code>#0B0B0D</code> + Volt <code>#C6F135</code>)</b> tasarım sistemiyle <b>React 18 + TypeScript + Tailwind CSS</b> için tasarlanmıştır. Yapay neon gradyanlar ve karmaşık teknik terimler yerine; ince çizgili vektör ikonlar, <code>tabular-nums</code> sayısal hizalama ve sade son-kullanıcı dili tercih edilmiştir. Atletik volt (<code>#C6F135</code>) ana eylem ve günlük ilerlemeyi, mercan-gül (<code>#FB7185</code>) antrenman eforunu, zümrüt yeşili (<code>#34D399</code>) alerjen güvenliği ve mutfak tasarrufunu, mavi (<code>#38BDF8</code>) ise hidrasyon takibini kodlamaktadır.</p>
 
   {fig("design/diagrams/diag_14_ui_navigation_flow.png", "<b>Şekil 14:</b> Front-End Ekran Geçiş Akış Diyagramı (React Router v6 SPA Navigasyon Mimarisi).", max_h="96mm")}
 

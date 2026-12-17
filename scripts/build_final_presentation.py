@@ -19,21 +19,21 @@ prs.slide_width = Inches(13.333)
 prs.slide_height = Inches(7.5)
 BLANK = prs.slide_layouts[6]
 
-# Renk Paleti (Whoop / Hevy Pro Matte — Mat Karbon & Atletik Volt)
-C_BG_DARK = RGBColor(0x0B, 0x0B, 0x0D)
-C_CARD_DARK = RGBColor(0x15, 0x15, 0x19)
-C_BG_LIGHT = RGBColor(0xF8, 0xFA, 0xFC)
+# Renk Paleti (Mova Lüks Bordo & Sıcak Mat Karbon)
+C_BG_DARK = RGBColor(0x0D, 0x0B, 0x0C)
+C_CARD_DARK = RGBColor(0x17, 0x13, 0x15)
+C_BG_LIGHT = RGBColor(0xFA, 0xF8, 0xF7)
 C_WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-C_PURPLE_DEEP = RGBColor(0x11, 0x18, 0x27)
-C_PURPLE = RGBColor(0x4C, 0x1D, 0x95)
-C_VIOLET_BRIGHT = RGBColor(0xC6, 0xF1, 0x35)  # Athletic Volt Lime on dark slides!
-C_LAVENDER = RGBColor(0xD4, 0xD4, 0xD8)
-C_PINK = RGBColor(0xFB, 0x71, 0x85)
+C_PURPLE_DEEP = RGBColor(0x4C, 0x05, 0x19)     # Deep Burgundy Wine
+C_PURPLE = RGBColor(0x9F, 0x12, 0x39)          # Rich Burgundy
+C_VIOLET_BRIGHT = RGBColor(0xE1, 0x1D, 0x48)   # Vivid Crimson-Burgundy
+C_LAVENDER = RGBColor(0xFE, 0xCD, 0xD3)        # Soft Rose-Blush
+C_PINK = RGBColor(0xFD, 0xA4, 0xAF)
 C_EMERALD = RGBColor(0x34, 0xD3, 0x99)
 C_CYAN = RGBColor(0x38, 0xBD, 0xF8)
-C_SLATE = RGBColor(0x1E, 0x29, 0x3B)
-C_MUTED = RGBColor(0x64, 0x74, 0x8B)
-C_MUTED_LIGHT = RGBColor(0xA1, 0xA1, 0xAA)
+C_SLATE = RGBColor(0x1E, 0x1B, 0x1D)
+C_MUTED = RGBColor(0x6B, 0x5E, 0x64)
+C_MUTED_LIGHT = RGBColor(0xA6, 0x98, 0x9F)
 
 
 def set_bg(slide, color):
@@ -116,7 +116,7 @@ def add_header(slide, title, subtitle, slide_no, dark=False):
     add_rect(slide, 0, 0, 13.333, 0.08, C_VIOLET_BRIGHT if dark else C_PURPLE, rounded=False)
     # Brand badge
     add_rect(slide, 0.55, 0.30, 0.42, 0.42, C_VIOLET_BRIGHT if dark else C_PURPLE_DEEP)
-    add_text(slide, 0.55, 0.32, 0.42, 0.38, "M", size=18, bold=True, color=C_BG_DARK if dark else C_WHITE, align=PP_ALIGN.CENTER)
+    add_text(slide, 0.55, 0.32, 0.42, 0.38, "M", size=18, bold=True, color=C_WHITE, align=PP_ALIGN.CENTER)
 
     t_col = C_WHITE if dark else C_PURPLE_DEEP
     s_col = C_MUTED_LIGHT if dark else C_MUTED
@@ -159,7 +159,7 @@ s1 = prs.slides.add_slide(BLANK)
 set_bg(s1, C_BG_DARK)
 add_rect(s1, 0, 0, 13.333, 0.14, C_VIOLET_BRIGHT, rounded=False)
 add_rect(s1, 0.75, 0.85, 0.85, 0.85, C_VIOLET_BRIGHT)
-add_text(s1, 0.75, 0.90, 0.85, 0.75, "M", size=38, bold=True, color=C_BG_DARK, align=PP_ALIGN.CENTER)
+add_text(s1, 0.75, 0.90, 0.85, 0.75, "M", size=38, bold=True, color=C_WHITE, align=PP_ALIGN.CENTER)
 add_text(s1, 1.80, 0.92, 6.0, 0.40, "MOVA", size=22, bold=True, color=C_VIOLET_BRIGHT)
 add_text(s1, 1.80, 1.32, 8.0, 0.35, "İSTANBUL RUMELİ ÜNİVERSİTESİ • BİLGİSAYAR MÜHENDİSLİĞİ • BLG403 GÜZ FİNALİ", size=11, bold=True, color=C_MUTED_LIGHT)
 
@@ -342,17 +342,17 @@ add_notes(s9, "İlişkisel veritabanımızda 12 normalize SQLite tablosu tasarla
 # SLIDE 10: ARAYÜZ TASARIMI 1/3 — KOKPİT & PROFİL (DARK VIOLET SHOWCASE)
 # ==============================================================================
 s10 = prs.slides.add_slide(BLANK)
-add_header(s10, "Front-End Tasarımı (1/3): Günlük Kokpit — Koyu (Varsayılan) & Açık Tema", "Mova Mat Karbon & Atletik Volt tasarım dili — Otomatik Koyu açılış + tek tıkla Açık (Light) tema geçişi", 10, dark=True)
+add_header(s10, "Front-End Tasarımı (1/3): Bordo Kokpit (Koyu/Açık) & Önce/Sonra Profil", "Mova Lüks Bordo & Mat Karbon tasarım dili — Otomatik Koyu + tek tıkla Açık tema ve gelişim galerisi", 10, dark=True)
 add_pic_fit(s10, "design/mockups/ui_02_dashboard_cockpit.png", 0.45, 1.15, 7.60, 5.65)
-add_pic_fit(s10, "design/mockups/ui_02_dashboard_light.png", 8.20, 1.15, 4.65, 3.05)
+add_pic_fit(s10, "design/mockups/ui_01_onboarding_profile.png", 8.20, 1.15, 4.65, 3.05)
 add_rect(s10, 8.20, 4.35, 4.65, 2.45, C_CARD_DARK, border_color=C_VIOLET_BRIGHT, border_pt=1.3)
-add_text(s10, 8.40, 4.48, 4.25, 0.34, "Mova Ürün Tasarım Kararları", size=13, bold=True, color=C_VIOLET_BRIGHT)
+add_text(s10, 8.40, 4.48, 4.25, 0.34, "Mova Ticari Ürün Tasarımı", size=13, bold=True, color=C_PINK)
 add_bullets(s10, 8.40, 4.86, 4.25, 1.85, [
-    ("Otomatik Koyu + Light Mod:", "İlk açılışta otomatik Koyu (Whoop Matte) başlar; tek tıkla Açık temaya geçer."),
-    ("Sade Son-Kullanıcı Dili:", "Sıfır emoji, ince SVG ikonlar ve gerçek satılabilir ürün akışı."),
-    ("Alerjen Kalkanı:", "Profilde seçilen kısıtlar 2.256 riskli tarifi otomatik gizler.")
+    ("Bordo & Koyu/Açık Tema:", "Varsayılan Koyu (Bordo/Karbon) açılır; sol menüden tek tıkla Açık temaya geçilir."),
+    ("Önce/Sonra Gelişim:", "Profilde avatar ve cihaz içi şifreli fiziksel gelişim fotoğrafı karşılaştırması."),
+    ("Zengin Görsel Dil:", "Gerçek yemek fotoğrafları, çift kareli egzersiz rehberi ve vektör ikonlar.")
 ], size=10.8, color=C_WHITE, bullet_color=C_VIOLET_BRIGHT, spacing=5)
-add_notes(s10, "Mova arayüzünü Whoop ve Hevy gibi profesyonel spor uygulamalarının yalın estetiğiyle tasarladık. Uygulama kullanıcı seçim yapmazsa otomatik Koyu (Mat Karbon + Volt) temada açılır; sağ üstte görüldüğü gibi tek tıkla yüksek kontrastlı Açık (Light) temaya geçilebilir.")
+add_notes(s10, "Mova arayüzünü lüks bordo ve sıcak mat karbon tonlarıyla tasarladık. Uygulama varsayılan olarak koyu modda açılır ve sol menüden tek tıkla açık moda geçilebilir. Sağ üstte profil fotoğrafı, alerjen kalkanı ve cihazda şifreli saklanan Önce/Sonra fiziksel gelişim galerisi yer alıyor.")
 
 # ==============================================================================
 # SLIDE 11: ARAYÜZ TASARIMI 2/3 — GYMFIT STUDIO & AKILLI İKAME

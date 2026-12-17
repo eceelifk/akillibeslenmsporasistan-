@@ -340,7 +340,7 @@ html_content = f"""<!DOCTYPE html>
 
   <div class="callout" style="margin-top:8px; padding:8px 12px; font-size:8.6pt;">
     <div class="callout-title">Şekiller ve Teknik Çıktılar Özeti</div>
-    Bu rapor toplam <b>20 adet yüksek çözünürlüklü şekil</b> (14 teknik/UML/ER/Gantt/DevOps diyagramı + 6 mat karbon–volt ticari React UI mockup ekranı) ve <b>15 yapılandırılmış mühendislik tablosu</b> içermektedir. Tüm veri istatistikleri proje deposundaki gerçek veri setleri üzerinde çalıştırılan <code>scripts/preprocess_datasets.py</code> betiğinin doğrulanmış çıktılarıdır.
+    Bu rapor toplam <b>20 adet yüksek çözünürlüklü şekil</b> (14 teknik/UML/ER/Gantt/DevOps diyagramı + 6 ana ekrana ait 7 bordo–karbon ticari React UI mockup görünümü) ve <b>15 yapılandırılmış mühendislik tablosu</b> içermektedir. Tüm veri istatistikleri proje deposundaki gerçek veri setleri üzerinde çalıştırılan <code>scripts/preprocess_datasets.py</code> betiğinin doğrulanmış çıktılarıdır.
   </div>
 </section>
 
@@ -630,29 +630,29 @@ html_content = f"""<!DOCTYPE html>
   {fig("design/diagrams/diag_02_springboot_layers.png", "<b>Şekil 2:</b> Java Spring Boot 3.x Katmanlı Mimari ve Maven Paket Hiyerarşisi.", max_h="96mm")}
 
   <div class="page-break"></div>
-  <h2>6.3. Front-End Tasarımı (React 18 SPA, Ekran Geçiş Akışı, Dark/Light Tema ve UI Mockup'ları)</h2>
-  <p>Kullanıcı arayüzü, piyasadaki ticari profesyonel spor uygulamalarının (Whoop, Hevy, Nike Training Club) yalın ve yüksek kontrastlı estetiğini temel alan <b>Mat Karbon &amp; Atletik Volt (Matte Carbon <code>#0B0B0D</code> + Volt <code>#C6F135</code>)</b> tasarım sistemiyle <b>React 18 + TypeScript + Tailwind CSS</b> için tasarlanmıştır. Uygulama ilk açılışta (kullanıcı farklı bir tercih yapmadıkça) otomatik olarak <b>Koyu (Dark) Tema</b> ile başlar; sol menüde yer alan tek tıkla erişilebilir <b>Koyu / Açık Tema Anahtarı</b> sayesinde kullanıcı istediği an yüksek kontrastlı <b>Açık (Light) Tema</b>ya (<code>#F5F5F7</code> zemin + <code>#FFFFFF</code> kartlar) geçiş yapabilir ve tercihi <code>localStorage</code> üzerinde kalıcı olarak saklanır. Yapay neon gradyanlar ve teknik geliştirici jargonu yerine; ince çizgili vektör ikonlar, <code>tabular-nums</code> sayısal hizalama ve sade son-kullanıcı dili tercih edilmiştir.</p>
+  <h2>6.3. Front-End Tasarımı (React 18 SPA, Ekran Geçiş Akışı, Bordo Koyu/Açık Tema ve UI Mockup'ları)</h2>
+  <p>Kullanıcı arayüzü, lüks atletik spor uygulamalarının (Equinox, Whoop, Alo) yüksek kontrastlı ve dokunsal (tactile) estetiğini temel alan <b>Derin Bordo &amp; Sıcak Mat Karbon (Deep Burgundy <code>#9F1239 / #E11D48</code> + Charcoal <code>#0D0B0C</code>)</b> tasarım sistemiyle <b>React 18 + TypeScript + Tailwind CSS</b> için tasarlanmıştır. Uygulama ilk açılışta (kullanıcı farklı bir tercih yapmadıkça) otomatik olarak <b>Koyu (Dark) Tema</b> ile başlar; sol menüdeki <b>Koyu / Açık Tema Anahtarı</b> ile tek tıkla <b>Açık (Light) Tema</b>ya (<code>#F7F5F4</code> + <code>#FFFFFF</code> + Bordo <code>#9F1239</code>) geçilebilir ve tercih <code>localStorage</code> ile korunur. Tasarımda düz kutular yerine derinlikli kartlar, <b>profil fotoğrafı ile cihaz içi şifreli Önce/Sonra gelişim galerisi</b>, <b>gerçek çift kareli fotoğraflı hareket form rehberi ve program süresi ilerleme çubuğu</b>, <b>yemek fotoğraflı tarif kartları</b> ve <b>tikli günlük takviyeler + bugün kullanılmayan takviyeler</b> görünümü bir arada sunulmuştur.</p>
 
   {fig("design/diagrams/diag_14_ui_navigation_flow.png", "<b>Şekil 14:</b> Front-End Ekran Geçiş Akış Diyagramı (React Router v6 SPA Navigasyon Mimarisi).", max_h="96mm")}
 
   <p>Aşağıda uygulamanın 6 temel ekranına ait yüksek çözünürlüklü arayüz tasarımları (UI Mockup) ve her ekranın işlevsel tasarımı sunulmuştur:</p>
 
-  {fig("design/mockups/ui_01_onboarding_profile.png", "<b>Şekil 15 (Ekran 1):</b> Giriş &amp; Biyometrik Profil Kurulumu — Mifflin-St Jeor canlı BMR/TDEE hesabı ve Alerjen Güvenlik Katmanı seçimi.", ui=True, max_h="105mm")}
+  {fig("design/mockups/ui_01_onboarding_profile.png", "<b>Şekil 15 (Ekran 1):</b> Profil &amp; Fiziksel Gelişim — Profil fotoğrafı, Mifflin-St Jeor hedefleri, Alerjen Kalkanı ve cihazda şifreli Önce/Sonra (Before/After) gelişim fotoğrafı galerisi.", ui=True, max_h="105mm")}
 
   <div class="page-break"></div>
-  {fig("design/mockups/ui_02_dashboard_cockpit.png", "<b>Şekil 16a (Ekran 2 — Varsayılan Koyu Tema):</b> Günlük Kokpit — Kalori/protein dengesi, kreatin +500 ml su takibi, hızlı doğal dil öğün girişi ve sol menüde Koyu/Açık tema anahtarı.", ui=True, max_h="104mm")}
+  {fig("design/mockups/ui_02_dashboard_cockpit.png", "<b>Şekil 16a (Ekran 2 — Varsayılan Bordo Koyu Tema):</b> Günlük Kokpit — Kalori/protein halkası, kreatin +500 ml su, hızlı doğal dil öğün girişi, yemek fotoğraflı akşam önerisi ve Koyu/Açık tema anahtarı.", ui=True, max_h="104mm")}
 
-  {fig("design/mockups/ui_02_dashboard_light.png", "<b>Şekil 16b (Ekran 2 — Açık / Light Tema Modu):</b> Kullanıcının tek tıkla Açık temaya geçmesi durumunda aynı kokpit ekranının yüksek kontrastlı gündüz görünümü.", ui=True, max_h="104mm")}
-
-  <div class="page-break"></div>
-  {fig("design/mockups/ui_03_gymfit_1rm_substitute.png", "<b>Şekil 17 (Ekran 3):</b> Antrenman Ekranı — Kişiselleştirilmiş split, Brzycki 1RM kuvvet gelişim eğrisi, haftalık hacim ve sağ panelde tek tıkla 'Alet Dolu mu? Hemen Değiştir' ikame motoru.", ui=True, max_h="106mm")}
-
-  {fig("design/mockups/ui_04_pantry_rag_recipes.png", "<b>Şekil 18 (Ekran 4):</b> Mutfağım &amp; Akıllı Tarifler — Evdeki malzemelerle ChromaDB RAG tarif eşleştirme, %0 alerjen güvenlik kalkanı ve eksik malzemelerin sepete aktarımı.", ui=True, max_h="106mm")}
+  {fig("design/mockups/ui_02_dashboard_light.png", "<b>Şekil 16b (Ekran 2 — Açık / Light Tema Modu):</b> Kullanıcının tek tıkla Açık temaya geçmesi durumunda Mova kokpitinin sıcak kırık beyaz + bordo gündüz görünümü.", ui=True, max_h="104mm")}
 
   <div class="page-break"></div>
-  {fig("design/mockups/ui_05_ilp_shopping_cart.png", "<b>Şekil 19 (Ekran 5):</b> Haftalık Alışveriş Sepeti — Kiler düşümlü liste, bütçe sınırı ve tasarruf analitiği (%23,1 tasarruf) ile esnek bütçe güvencesi.", ui=True, max_h="106mm")}
+  {fig("design/mockups/ui_03_gymfit_1rm_substitute.png", "<b>Şekil 17 (Ekran 3):</b> Antrenman Ekranı — Gerçek çift kareli fotoğraflı hareket form rehberi ve yapılış adımları, Brzycki 1RM eğrisi, 12 haftalık program süresi ilerleme çubuğu ve 'Alet Dolu' ikame motoru.", ui=True, max_h="106mm")}
 
-  {fig("design/mockups/ui_06_supplements_analytics.png", "<b>Şekil 20 (Ekran 6):</b> Takviyeler &amp; Haftalık İlerleme — Whey (+25g protein), Kreatin (+500 ml otomatik su hedefi) ve 7 günlük kalori/hacim özeti.", ui=True, max_h="104mm")}
+  {fig("design/mockups/ui_04_pantry_rag_recipes.png", "<b>Şekil 18 (Ekran 4):</b> Mutfağım &amp; Akıllı Tarifler — Gerçek yemek fotoğraflı tarif kartları, ChromaDB RAG eşleşme yüzdesi, %0 alerjen güvenlik kalkanı ve eksikleri sepete aktarım.", ui=True, max_h="106mm")}
+
+  <div class="page-break"></div>
+  {fig("design/mockups/ui_05_ilp_shopping_cart.png", "<b>Şekil 19 (Ekran 5):</b> Haftalık Alışveriş Sepeti — Kiler düşümlü liste, bütçe sınırı, %23,1 tasarruf analitiği ve esnek bütçe güvencesi.", ui=True, max_h="106mm")}
+
+  {fig("design/mockups/ui_06_supplements_analytics.png", "<b>Şekil 20 (Ekran 6):</b> Günlük Takviyeler &amp; İlerleme — Tikli günlük takviye takibi (Kreatin +500 ml su), aynı ekranda 'Bugün Kullanılmayanlar' listesi ve 7 günlük kalori uyumu.", ui=True, max_h="104mm")}
 
   <h2>6.4. Back-End REST API Tasarım Tablosu (22 Uç Nokta)</h2>
   <p>Tüm API uç noktaları <code>/api/v1</code> ön eki altında RESTful standartlara uygun olarak tasarlanmıştır. <code>/auth/*</code> dışındaki tüm uç noktalar <code>Authorization: Bearer &lt;JWT&gt;</code> başlığı gerektirir. Hatalar RFC 7807 (<code>ProblemDetail</code>) standardında <code>400</code> (doğrulama), <code>401</code> (yetkisiz), <code>403</code> (yasak), <code>404</code> (bulunamadı) ve <code>422</code> (iş kuralı/kısıt hatası) kodlarıyla döndürülür.</p>
